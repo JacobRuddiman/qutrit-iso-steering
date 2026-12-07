@@ -1,0 +1,10 @@
+{
+  "title": "Exact POVM Steering Bound for Two-Qutrit Isotropic States",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [{"name": "Ruddiman, Jacob"}],
+  "description": "The two-qutrit isotropic state is unsteerable by all POVMs (any number of outcomes) for every visibility eta <= 5/12, equal to the projective-measurement threshold. With Zhang & Chen (arXiv:2612.03902) for Werner states, this would settle openquantumproblems N21 at d = 3. Status: AI-generated proof, checked by two independent AI referee agents; not yet reviewed by a human expert. Paper, proof, referee reports and check code are included.",
+  "license": "cc-by-4.0",
+  "keywords": ["EPR steering", "POVM", "isotropic state", "qutrit", "local hidden state model"],
+  "access_right": "open"
+}

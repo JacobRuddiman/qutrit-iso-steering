@@ -7,7 +7,7 @@ authors:
     given-names: Jacob
 date-released: 2026-12-07
 version: 1.0.0
-license: [CC-BY-4.0, MIT]
+license: CC-BY-4.0
 repository-code: "https://github.com/JacobRuddiman/qutrit-iso-steering"
 # doi: 10.5281/zenodo.XXXXXXX   (add after the Zenodo archive is created)
 keywords:
