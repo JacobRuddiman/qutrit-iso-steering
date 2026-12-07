@@ -1,5 +1,7 @@
 # Exact POVM steering bound for two-qutrit isotropic states
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24931203.svg)](https://doi.org/10.5281/zenodo.24931203)
+
 **Result.** The two-qutrit isotropic state ρ_η = η |Φ⁺⟩⟨Φ⁺| + (1 − η) 𝟙/9 admits a local-hidden-state model for all POVMs (any number of outcomes, continuous outcomes included) whenever η ≤ 5/12. This equals the Wiseman–Jones–Doherty threshold for projective measurements, so general POVMs give no steering advantage for this family. The model uses the uniform (Haar) hidden-state ensemble; its response function is the output law of an explicit jump process on ℂ³ (a complex Gaussian vector kicked tangentially along the normals of pairs of measurement directions), proved exactly Gaussian at every step size h and then taken to the limit h → 0 by compactness. Together with Zhang & Chen, arXiv:2612.03902 (Werner states, all POVMs, threshold 1 − 1/d), this settles the POVM steering thresholds of both the isotropic and Werner families at d = 3 (open problem N21 on openquantumproblems.com).
 
 **Status: AI-generated proof, checked by two independent AI referee agents; NOT yet reviewed by a human expert.**
@@ -71,12 +73,12 @@ python3 check_gen.py 0.75 0.375 200000   # generator identity E[f - Lf] = sigma(
   title        = {Exact {POVM} Steering Bound for Two-Qutrit Isotropic States},
   year         = {2026},
   howpublished = {\url{https://github.com/JacobRuddiman/qutrit-iso-steering}},
-  doi          = {10.5281/zenodo.XXXXXXX},
+  doi          = {10.5281/zenodo.24931203},
   note         = {AI-generated proof, checked by two independent AI referee agents; not yet reviewed by a human expert}
 }
 ```
 
-The Zenodo DOI is a placeholder until the first release is archived. See also `CITATION.cff`.
+Archived on Zenodo: [doi:10.5281/zenodo.24931203](https://doi.org/10.5281/zenodo.24931203) (release v1.0.1). See also `CITATION.cff`.
 
 ## Licence
 
