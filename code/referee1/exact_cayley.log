@@ -1,0 +1,12 @@
+mass of label j per plane: (2*a + c0 + 2*c2)/2
+++ : (alpha + 2)*(3*a + c0 + 3*c2)/4   -- : -(alpha - 2)*(3*a + c0 + 3*c2)/4   off (x sqrt c): a/2
+plane moments agree with RESULT.md (II): g'/2 Q + alpha g'/4 n.sigma + a/2 (P_j+P_k-Q)
+Traceback (most recent call last):
+  File "/home/claude/work3/tp_ref/exact.py", line 151, in <module>
+    check_frame(name, rows, p, R(3, 4), R(3, 8))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work3/tp_ref/exact.py", line 52, in check_frame
+    assert simp(T-sp.eye(3)/3) == sp.zeros(3, 3), name+' not tight'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Cayley Q(i) n=4 not tight
+exit 1

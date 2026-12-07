@@ -1,0 +1,278 @@
+% Exact POVM Steering Bound for Two-Qutrit Isotropic States
+% LaTeX conversion of the Claude Doc of the same title (rev 11, 7 Dec 2026).
+% Mathematics, numbers and statements are unchanged from the source document.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+
+% notation
+\newcommand{\id}{\mathbb{I}}            % identity operator (written as a double-struck 1 in the source document)
+\newcommand{\ind}{\mathbf 1}            % indicator function
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\proj}[1]{|#1\rangle\langle #1|}
+\newcommand{\CP}{\mathbb{C}P^2}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{mainresult}{Main result}
+
+\title{Exact POVM Steering Bound for Two-Qutrit Isotropic States}
+\author{Jacob Ruddiman\\[2pt]\small Independent researcher (no affiliation)}
+\date{7 December 2026}
+
+\begin{document}
+% Fix reference numbering to the order of the source document's reference list.
+\nocite{Schroedinger35,EPR35,WJD07,JWD07,UolaRMP,Barrett02,Almeida07,NG20,NMVJ18,NNG19,ZC24,Renner24,Zhang26,ZhangChen26,WangN21,Jia25,KO25,Bavaresco17,QVB14,UMG14,UBGP15,Quintino15,Strassen65,OQP_N21}
+
+\maketitle
+
+\begin{center}
+\fcolorbox{black}{yellow!12}{\parbox{0.9\textwidth}{\small\textbf{AI disclosure.} The construction and proof were found and checked by AI agents (two independent AI referee reports, numerical cross-checks), working for a human author who directed the project. \textbf{The result has not yet been reviewed by a human expert.} See ``Verification status and AI disclosure'' below.}}
+\end{center}
+
+\begin{abstract}
+We show that the two-qutrit isotropic state $\rho_\eta = \eta\,\proj{\Phi^+} + (1-\eta)\,\id/9$ admits a local-hidden-state model for all positive-operator-valued measurements whenever $\eta \le 5/12$. This value equals the known threshold for projective measurements, so general POVMs offer no steering advantage for this family. The model uses a uniform (Haar) hidden-state ensemble; its response function is the output law of an explicit random process on $\C^3$ in which a complex Gaussian vector receives tangential kicks along the normals of pairs of measurement directions. Exactness is proved by an elementary jump-chain argument followed by a compactness limit; no step relies on numerical certification. Together with the recent Werner-state result of Zhang and Chen, this settles the POVM steering thresholds of both families at $d = 3$.
+
+\medskip\noindent\emph{Disclosure: the construction and proof were found and checked by AI agents (two independent AI referee reports, numerical cross-checks). The result has not yet been reviewed by a human expert.}
+\end{abstract}
+
+\section*{Introduction}
+
+EPR steering asks whether one party's measurements can remotely prepare state assemblages on the other side that no local-hidden-state (LHS) model reproduces~\cite{Schroedinger35,WJD07}. For the isotropic and Werner families in dimension $d$, Wiseman, Jones and Doherty found the exact thresholds for projective measurements (PVMs): $(H_d - 1)/(d - 1)$ for isotropic states, with $H_d$ the harmonic number, and $1 - 1/d$ for Werner states. At $d = 3$ these are $5/12$ and $2/3$. Whether general POVMs can lower these thresholds has remained open beyond qubits.
+
+For qubits the question was settled in 2024: POVMs do not help~\cite{ZC24,Renner24}. Yujie Zhang later reduced the isotropic problem with a uniform parent ensemble to a geometric inequality valid in any $d$, proved it for $d = 2$, and left $d > 2$ open~\cite{Zhang26}. For qutrits the best rigorous all-POVM bounds were well below the PVM values. The Barrett / Almeida et al.\ models give $8/27 \approx 0.296$ for the isotropic state~\cite{Barrett02,Almeida07}. A recent manuscript reaches $8275/23328 \approx 0.355$~\cite{WangN21}. Nguyen and G\"uhne gave $43/108$ for Werner states and computed the two-outcome thresholds, without determining the three-outcome ones~\cite{NG20}. Numerical work with learned models suggested an isotropic POVM threshold near $0.3$~\cite{Jia25}.
+
+Two developments close the qutrit case. Zhang and Chen recently proved that Werner states admit an LHS model for all POVMs up to $1 - 1/d$ in every dimension, using a complex Gaussian hidden state and an explicit random construction~\cite{ZhangChen26}. Here we prove the isotropic counterpart at $d = 3$:
+
+\begin{mainresult}
+The two-qutrit isotropic state $\rho_\eta$ is unsteerable by all POVMs on either side for every $\eta \le 5/12$.
+\end{mainresult}
+
+So at $d = 3$, POVMs give no steering advantage over PVMs for either family. Our construction builds on the Gaussian picture of Zhang and Chen, but the isotropic case needs a genuinely different mechanism: tangential kicks along normals of \emph{pairs} of measurement directions, with a kick strength that depends on the pair's own in-plane coordinates.
+
+\section*{Setting and reduction}
+
+It suffices to treat rank-one POVMs $E_a = 3p_a \proj{\varphi_a}$, with weights $p_a > 0$, $\sum_a p_a = 1$, and unit vectors forming a tight frame of $\C^3$. Write $P_a = \proj{\varphi_a}$, so that
+\begin{equation}
+\sum_a p_a P_a = \tfrac13 \id.
+\end{equation}
+For $\Phi^+ = (1/\sqrt3) \sum_i \ket{ii}$, Alice's outcome $a$ leaves Bob with the unnormalised state $\sigma_a = p_a [(1 - \eta)\, \id/3 + \eta P_a^T]$. The transposed projectors form a tight frame with the same weights, so we may drop the transpose. The state is swap-symmetric, so the steering direction does not matter.
+
+\begin{lemma}[Gaussian reduction]
+Let $\gamma$ be the standard complex Gaussian on $\C^3$ ($\E\, zz^\dagger = \id$). Suppose that for a tight frame there are random variables $(A, Z)$ with $Z \sim \gamma$, $A$ taking values among the outcomes, and
+\begin{equation}\label{eq:target}
+\E\big[ZZ^\dagger\,\ind_{A=a}\big] = p_a\Big(\tfrac{7}{12}\id + \tfrac54 P_a\Big)\quad\text{for all } a.
+\end{equation}
+Then the POVM $\{E_a\}$ cannot steer $\rho_\eta$ for any $\eta \le 5/12$.
+\end{lemma}
+
+\begin{proof}
+Set $\lambda = Z/|Z|$, which is Haar-distributed and independent of $r = |Z|^2$ ($\E r = 3$), and define the response $q(a|\lambda) = \E[r\, \ind_{A=a} \mid \lambda]/3$. Then $q \ge 0$, $\sum_a q(a|\lambda) = 1$, and $\int q(a|\lambda)\, \proj{\lambda}\, d\lambda = p_a [(7/36)\, \id + (5/12) P_a]$, which is $\sigma_a$ at $\eta = 5/12$ since $(1 - 5/12)/3 = 7/36$. For $\eta < 5/12$ mix this response with the blind response $\tr(E_a)/3$. General POVMs follow by splitting each element into rank-one pieces and adding responses; continuous outcomes follow by weak-* closure (Supplement S6).
+\end{proof}
+
+As a check, a projective measurement in an orthonormal basis with $A = \operatorname{argmax}_a |\langle\varphi_a, Z\rangle|^2$ gives $\E[\text{max of three Exp(1) variables}] = 11/6 = 7/12 + 5/4$, which is the PVM threshold $5/12$. The whole task is therefore to reproduce this ``own value'' $11/6$ for every tight frame, not only for bases.
+
+\section*{The tilted pair-normal chain}
+
+Fix a tight frame $(p_a, \varphi_a)$. For $z \in \C^3$ write $X_j(z) = |\langle\varphi_j, z\rangle|^2$ and $c_{jk} = |\langle\varphi_j, \varphi_k\rangle|^2$. For each unordered pair $\{j, k\}$ with $c_{jk} < 1$, let $u = u_{jk}$ be the unit normal of $\operatorname{span}(\varphi_j, \varphi_k)$, $w_u = \langle u, z\rangle$, $X_u = |w_u|^2$, and set the pair weight
+\begin{equation}
+\pi_{jk} = 3\,p_j p_k\,(1-c_{jk}).
+\end{equation}
+Tightness gives two identities that drive everything below: $\sum_{j<k} \pi_{jk} = 1$ and $\sum_{j<k} \pi_{jk} \proj{u_{jk}} = \id/3$. Each pair also carries a kick strength that depends only on its own in-plane coordinates:
+\begin{equation}
+v_{jk}(z) = \tfrac14 + \tfrac38\big(X_j(z)+X_k(z)\big).
+\end{equation}
+Fix a step size $h > 0$. The chain produces a pair $(A, Z)$ as follows.
+\begin{enumerate}
+\item \textbf{Birth.} Choose a pair $\{j, k\}$ with probability $\pi_{jk}$. Draw $y$ in the plane $\operatorname{span}(\varphi_j, \varphi_k)$ with density $v_{jk}(y)$ relative to that plane's standard complex Gaussian (total mass $1/4 + 3/4 = 1$). Add a normal component $w_u$ with uniform phase and $|w_u|^2$ distributed as Exp(1) conditioned on being at most $h$. Set the label $A$ to the vector with the larger of $X_j(y)$, $X_k(y)$ with probability $(1 + \sqrt{1 - c_{jk}})/2$, and to the other vector otherwise.
+\item \textbf{Evolution.} Between jumps, contract $z' = -z/8$. Each pair normal $u$ fires at rate $\pi_u v_u(z)/(e^h - 1)$ and sends $z \to z \pm i\sqrt h\, (w_u/|w_u|)\, u$ with a fair sign. A jump leaves the in-plane part of $z$ unchanged and raises $X_u$ by exactly $h$. The label never changes.
+\item \textbf{Output.} Stop at an independent Exp(1) time and return the label $A$ and the current state $Z$.
+\end{enumerate}
+
+\begin{theorem}
+For every tight frame and every $h > 0$, the output $Z$ is exactly standard complex Gaussian. Its labelled second moments $M_a(h) = \E[ZZ^\dagger\, \ind_{A=a}]$ satisfy
+\begin{equation}
+M_a(h) \;\longrightarrow\; p_a\Big(\tfrac{7}{12}\id+\tfrac54 P_a\Big)\qquad (h\to 0),
+\end{equation}
+with error $O(h)$.
+\end{theorem}
+
+\begin{corollary}
+For every tight frame there is $(A, Z)$ with $Z \sim \gamma$ and $\E[ZZ^\dagger\, \ind_{A=a}] = p_a(7\id/12 + 5P_a/4)$ exactly. By Lemma~1, $\rho_\eta$ is unsteerable by every POVM for all $\eta \le 5/12$.
+\end{corollary}
+
+The corollary follows from Theorem~1 because the set of achievable labelled moment tuples, $\{(\int h_a\, zz^\dagger\, d\gamma)_a : h_a \ge 0,\ \sum_a h_a = 1\}$, is the continuous linear image of a weak-* compact set and is therefore closed.
+
+On an orthonormal basis all pairs are orthogonal, the label rule is the hard argmax, and the construction reproduces the PVM model exactly. For non-orthogonal pairs the label is soft, with bias $\sqrt{1 - c_{jk}}$. This is the one choice that keeps every label probability in $[0, 1]$ and still matches the target, as the next section shows.
+
+\section*{Proof idea}
+
+The proof has two independent parts: second moments that close exactly on the target, and an exactly Gaussian output.
+
+\paragraph{Frame-universal bookkeeping.} Put $C_{jk} = (1 - c_{jk})\proj{u_{jk}}$. Because $(P_j - P_k)^2 = (1 - c_{jk})$ times the projector onto the pair plane, $C_{jk}$ is bi-affine in $P_j$ and $P_k$:
+\begin{equation}
+C_{jk} = (1-c_{jk})\id - P_j - P_k + P_jP_k + P_kP_j,\qquad \sum_k p_k C_{jk} = \tfrac13(\id - P_j).
+\end{equation}
+Summing the pair kicks with weights $\pi_{jk}$, and using that $v_{jk}$ is affine in $X_j + X_k$, the frame drops out except through one operator, $D(M) = \sum_j p_j P_j M P_j$. In the $h \to 0$ limit the generator acts on $M = zz^\dagger$ as
+\begin{equation}
+L(M) = -\tfrac14 M + \Big(\tfrac14 + \tfrac38\,\tr\,M\Big)\tfrac{\id}{3} - \tfrac38\,D(M).
+\end{equation}
+At finite $h$ the kick terms carry the factor $h/(e^h - 1)$, which tends to 1. The negative coefficient of $D$ is the essential new ingredient. Kicks whose strength depends only on $|z|^2$, or only on the coordinate being kicked, always give a non-negative coefficient. Earlier attempts, Zhang--Chen-type single-direction kicks included, therefore stall below $5/12$ on generic frames.
+
+\paragraph{Births and the label rule.} A Bloch-sphere computation in each pair plane gives the labelled birth moments. With $F_a = D(P_a)$ and label bias $\alpha(c) = \sqrt{1 - c}$, they are
+\begin{equation}
+S_a = p_a\Big(\tfrac{11}{32}\id + \tfrac{25}{16}P_a + \tfrac{15}{32}F_a\Big).
+\end{equation}
+The $F_a$ coefficient depends on $\alpha$. Matching it forces $\alpha(c)\sqrt{1 - c} = 1 - c$, so $\alpha = \sqrt{1 - c}$. This is a valid probability bias for every $c \in [0, 1)$, and nearly parallel pairs leave no other choice.
+
+\paragraph{Stationarity.} With a fixed label and killing at rate 1, $M_a$ solves $M_a - L(M_a) = S_a$. The left side is invertible, and the target satisfies it term by term:
+\begin{itemize}
+\item identity: $35/48 + 7/96 - 11/24 = 11/32$;
+\item $P_a$: $(5/4)(5/4) = 25/16$;
+\item $F_a$: $(3/8)(5/4) = 15/32$.
+\end{itemize}
+
+\paragraph{Exact Gaussianity.} For bounded $C^1$ test functions $f$, the jump chain satisfies the adjoint identity
+\begin{equation}
+\gamma(f - L_h f) = \sigma_h(f),
+\end{equation}
+where $\sigma_h$ is the birth law, non-negative with mass 1. The derivation is short: under $\gamma$, a jump maps $(X_u, \text{phase})$ to $(X_u + h, \text{phase} \pm \beta(X_u))$, where $\beta(X_u)$ is the phase change of the jump (a deterministic function of $X_u$), whose density relative to Exp(1) $\times$ uniform is $e^h$ on $\{X_u > h\}$. The jump rate $\pi_u v_u/(e^h - 1)$ is chosen so that the interior source $1 - 3/4 - 1/4$ vanishes identically, leaving only the births on $\{X_u \le h\}$. Iterating the identity through the first-event decomposition shows $\gamma \ge \sigma_h R$, where $\sigma_h R$ is the output law. Both are probability measures, so they are equal. No diffusion theory is needed, and the singular direction $w_u/|w_u|$ is never met because every law involved is absolutely continuous.
+
+\paragraph{Limit.} At finite $h$ the second-moment equation is still closed and linear, and its solution differs from the target by $O(h)$. Closedness of the moment set (previous section) gives the exact model.
+
+\section*{Relation to the Werner construction}
+
+Both constructions rest on the same three ideas from Zhang and Chen: a complex Gaussian hidden state, a response defined as the law of a random process rather than by a formula, and a tight-frame identity that removes the frame geometry from the bookkeeping. They differ in the decision each state requires.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & Werner, $1 - 1/d$ (Zhang--Chen) & Isotropic, $5/12$ (this work)\\
+\midrule
+Rule on an orthonormal basis & first coordinate to hit zero & largest coordinate (argmax)\\
+Kick direction & along each frame vector, tangentially & along the normal of each pair of frame vectors\\
+Kick strength & constant & $1/4 + (3/8)(X_j + X_k)$, set by the pair's own plane\\
+Label & fixed at the start & soft, bias $\sqrt{1 - c_{jk}}$ between the pair\\
+Exactness & small-step limit & jump chain at every $h$, then a compactness limit\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The change of kick structure is forced. The Werner rule is compatible with kicks that act on one coordinate at a time. The isotropic argmax needs the $D(M)$ term in the generator with a negative sign. A short argument shows that any Markov stage whose kick variance depends only on $|z|^2$, or only on the kicked coordinate, gives that term a non-negative sign (Supplement S7). Pair normals with a pair-dependent strength are therefore the simplest structure that works.
+
+For $d > 3$ the pair-normal geometry is no longer one-dimensional. Whether a similar construction reaches $(H_d - 1)/(d - 1)$ in every dimension is open.
+
+\section*{Discussion}
+
+At $d = 3$, POVMs give no steering advantage over projective measurements for either the isotropic or the Werner family. The isotropic threshold $5/12$ now holds for all measurements with any number of outcomes. It is reached by a single explicit construction, with no case analysis over measurement geometry. For the uniform parent this appears to settle, at $d = 3$, the geometric inequality that Zhang left open for $d > 2$ (arXiv:2607.27757); we have not checked this against his exact formulation.
+
+Open questions:
+\begin{itemize}
+\item Does a pair- or higher-order-kick construction reach $(H_d - 1)/(d - 1)$ for all $d$?
+\item Is there an explicit closed-form response at $h = 0$? Ours is obtained as a limit.
+\item Do states between the two families also show no POVM advantage, as qubit results suggest?
+\end{itemize}
+
+\section*{Verification status and AI disclosure}
+
+The construction, the proof and all checks were produced by AI agents, working for a human author who directed the project. No human expert has reviewed the proof yet.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+Check & Result\\
+\midrule
+Referee 1 (independent agent, own derivation and code) & valid with errata; repaired exactness by a smoothed process\\
+Referee 2 (independent agent, blind to referee 1 until its draft) & valid with errata; repaired exactness by the jump chain used here\\
+Exact algebra & moment identity and masses hold exactly in rational or symbolic arithmetic on 17 frames, and to $4 \times 10^{-15}$ on 22 more, up to $n = 150$ outcomes\\
+Simulation & two independent codes: referee~1 ($6 \times 10^{7}$ particles, $h\to0$ process) gives $\eta = 0.41667 \pm 0.00008$ against $5/12 = 0.416667$; referee~2 ($1.3 \times 10^{8}$ particles, jump chain) matches the exact finite-$h$ prediction; Gaussianity tests clean\\
+Negative controls & changing one constant breaks Gaussianity or the target by 16 to 165 standard errors\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The numerics are consistency checks only; the proof uses none of them. Points a human referee should check first: the one-page minimal-solution argument for exact Gaussianity (Supplement S4), the conventions in Lemma~1, and the continuous-outcome closure (Supplement S6).
+
+\section*{Supplement: full proof}
+
+Notation: $\gamma$ is the standard complex Gaussian on $\C^3$; $r = |z|^2$; $X_j = \langle z|P_j|z\rangle$; $D(M) = \sum_j p_j P_j M P_j$; $F_a = D(P_a)$. Constants: $\kappa = 3/4$, $a = 3/8$, $c_0 = 1/4$.
+
+\subsection*{S1. Lemma 1 and the transpose}
+
+For $E_a = 3p_a P_a$, Bob's assemblage element is $\sigma_a = \Tr_A[(E_a \otimes \id)\rho_\eta] = p_a[(1 - \eta)\id/3 + \eta P_a^T]$. $P_a^T$ projects onto the complex-conjugate vector, and the conjugate frame is tight with the same weights. Run the construction on that frame. The rest is as in the main text. A check: a basis with $A = \operatorname{argmax}$ gives $\E[X_A] = 11/6$, so $\eta = (11/6 - 1)/2 = 5/12$, the Wiseman--Jones--Doherty value.
+
+\subsection*{S2. Pair identities}
+
+Let $Q_{jk} = (P_j + P_k - P_jP_k - P_kP_j)/(1 - c_{jk})$ be the projector onto $\operatorname{span}(\varphi_j, \varphi_k)$. Then $C_{jk} = (1 - c_{jk})(\id - Q_{jk}) = (1 - c_{jk})\id - P_j - P_k + P_jP_k + P_kP_j$. Tightness gives $\sum_k p_k(1 - c_{jk}) = 2/3$ and $\sum_k p_k\{P_j, P_k\} = 2P_j/3$, hence $\sum_k p_k C_{jk} = (\id - P_j)/3$. Summing over $j$ with weight $(3/2)p_j$ gives $\sum_{j<k} \pi_{jk} P_u = \id/3$, and the trace gives $\sum \pi_{jk} = 1$. Parallel or repeated vectors have weight zero. Coplanar triples simply add generators.
+
+\subsection*{S3. Birth moments}
+
+In the plane of $\{j, k\}$, use the eigenbasis of $P_j - P_k$ (eigenvalues $\pm\sqrt{1 - c}$) with coordinates $|y_+|^2$, $|y_-|^2$ i.i.d.\ Exp(1). The label $j$ is chosen with probability $(1 + \alpha\, \mathrm{sgn}(|y_+|^2 - |y_-|^2))/2$. Each of the two vectors receives mass $1/2$ for every $\alpha$, so $P(A = a) = \sum_k \pi_{ak}/2 = p_a$. With $g = c_0 + 3a = 11/8$, the second moment of label $j$ from this plane is
+\begin{equation}
+\tfrac g2 Q + \tfrac g4\,\alpha\,\frac{P_j-P_k}{\sqrt{1-c}} + \tfrac a2\,(P_j+P_k-Q).
+\end{equation}
+Summing over partners with $\alpha = \sqrt{1 - c}$ gives $S_a = p_a(11\id/32 + 25P_a/16 + 15F_a/32)$.
+
+\subsection*{S4. Exact Gaussianity at fixed $h$}
+
+Let $E_h = e^h - 1$. The chain flows by $z' = -(\kappa/6)z$ between jumps. Pair normal $u$ fires at rate $\lambda_u = \pi_u v_u/E_h$, with $z \to z \pm i\sqrt h\, (w_u/|w_u|)u$. The particle is killed at rate 1. The birth law $\sigma_h$ is absolutely continuous with respect to $\gamma$, with density $\sum_u \pi_u v_u(y)\, \ind\{X_u \le h\}/(1 - e^{-h})$, so the set $\{w_u = 0\}$ is never charged.
+\begin{enumerate}
+\item \emph{Jump times do not accumulate.} The total rate is $(c_0 + \kappa r/3)/E_h$, a function of $r$ alone. Each jump adds exactly $h$ to $r$, and the flow decreases $r$.
+\item \emph{Adjoint identity.} Under $\gamma$ the triple $(y, X_u, \text{phase})$ is independent with $X_u \sim$ Exp(1) and uniform phase. A jump maps $(X_u, \text{phase})$ to $(X_u + h, \text{phase} \pm \beta)$, whose density relative to Exp(1) $\times$ uniform is $e^h$ on $\{X_u > h\}$. The flow contributes $\kappa \int f(1 - r/3)\, d\gamma$. Summing, for bounded $C^1$ $f$:
+\end{enumerate}
+\begin{equation}
+\gamma(f-L_hf) = \gamma\Big(f\big[1-\kappa-c_0+(\kappa-2a)\tfrac r3\big]\Big) + \sigma_h(f),
+\end{equation}
+The bracket vanishes identically for $\kappa = 3/4$, $a = 3/8$, $c_0 = 1/4$. The normalisation $1/(e^h - 1)$ is exactly what makes it vanish; with $1/h$ it does not.
+
+\paragraph{Step 3: minimal-solution comparison.} Let $G$ be the occupation operator before the first event and $K = \Lambda J G$ the jump-then-run kernel. For $g \in C_c^1$, $f = Gg$ is admissible in step 2, which gives $\gamma = \sigma_h G + \gamma K$. Iterating, $\gamma \ge \sigma_h G \sum_{n<N} K^n$, which increases to $\sigma_h R$, the chain's output law. Both measures have mass 1, because there is no explosion and the kill rate is 1. A measure dominated by another of the same mass equals it, so $\sigma_h R = \gamma$.
+
+\subsection*{S5. Moments at fixed $h$ and the limit}
+
+One jump adds exactly $hP_u$ to $zz^\dagger$ on average, so $L_h(M) = -(\kappa/3)M + \eta_h[c_0\id/3 + a(\tr M\, \id/3 - D(M))]$ with $\eta_h = h/(e^h - 1)$. The births pick up $S_a^h = S_a + p_a(1 - \eta_h)(\id - P_a)/2$. The stationary equation $(1 + \kappa/3)M_a + a\eta_h D(M_a) - \eta_h(c_0p_a + a\, \tr M_a)\id/3 = S_a^h$ is linear and invertible, and it gives $\tr M_a = 3p_a$ and $\sum_a M_a = \id$ for every $h$. As $h \to 0$, $M_a(h) \to p_a(7\id/12 + 5P_a/4)$ with error $O(h)$. At finite $h$ the model is not of isotropic form, and only the limit is used.
+
+\subsection*{S6. Closure and continuous outcomes}
+
+Finite outcomes: the responses $q(a|\lambda) \in [0, 1]$ with $\sum_a q = 1$ form a weak-* compact set in $L^\infty(\text{Haar})$, and the moment map is weak-* continuous. A limit point of the models at $h \to 0$ has exactly the target moments.
+
+General outcome spaces: every POVM is a post-processing of a rank-one POVM given by a probability measure $\nu$ on $\CP$ with $\int P_\varphi\, d\nu = \id/3$. Partition $\CP$ into finitely many small cells, apply the finite result to the coarse-grained POVM, spread each cell's response by $\nu(\cdot \mid \text{cell})$, and take a weak limit of the joint laws on $S^5 \times \CP$. This space is compact, and the $\lambda$-marginal stays Haar. Disintegrating the limit gives a response kernel with the required assemblage for every Borel set.
+
+\subsection*{S7. Why single-coordinate kicks cannot work}
+
+For any Markov generator $L$ on $\C^3$ and any $v \perp z$, $\langle v|L(zz^\dagger)(z)|v\rangle \ge 0$, because $|\langle v, \cdot\rangle|^2$ is non-negative and vanishes at $z$. Suppose the second-moment bookkeeping closes as $L(M) = -kM + c\, (\tr M)\id + \theta D(M) + \text{const}$. Then $c|z|^2|v|^2 + \theta\langle v|D(zz^\dagger)|v\rangle \ge 0$ for all orthogonal $v, z$. With $c = 0$ this forces $\theta \ge 0$, whether the stage acts on one, two or three directions jointly. A negative $\theta$, which the isotropic target requires, is possible only together with noise proportional to $|z|^2\id$. The pair-dependent strength $v_{jk} = 1/4 + (3/8)(X_j + X_k)$ supplies exactly that, since $\sum_u \pi_u v_u = 1/4 + r/4$.
+
+\subsection*{S8. Numerical cross-checks (not part of the proof)}
+
+\begin{itemize}
+\item \textbf{Exact arithmetic:} all identities of S2, S3 and S5 vanish exactly on 17 frames: a basis, tetra4, the Hesse SIC, $P_e$ + trine, split bases, a basis with a repeated vector, two glued bases, and random Gaussian-rational frames with $n = 4$--$20$.
+\item \textbf{Floating point:} they hold to $4 \times 10^{-15}$ on 22 more frames, including $n = 150$, weights spanning 23 decades, and near-parallel clusters with $1 - c = 10^{-12}$.
+\item \textbf{Simulation:} an exact-in-time simulation of the jump chain ($1.28 \times 10^{8}$ particles) matches the finite-$h$ prediction in all 1287 moment entries, with largest deviation 2.8 standard errors. 479 Gaussianity tests show no signal. A splitting-scheme simulation of the $h \to 0$ process ($6 \times 10^{7}$ particles) gives $\eta = 0.41667 \pm 0.00008$.
+\end{itemize}
+
+\section*{Code and data}
+Scripts, logs and the two referee reports are in the accompanying repository \url{https://github.com/JacobRuddiman/qutrit-iso-steering} (directories \texttt{code/} and \texttt{proof/}).
+
+\renewcommand{\bibpreamble}{\noindent Bibliographic details were checked against arXiv and publisher records on 7 Dec 2026. Entries~13--17 and~24 are preprints or unreviewed sources.\par\medskip}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

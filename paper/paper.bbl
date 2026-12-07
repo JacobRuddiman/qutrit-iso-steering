@@ -1,0 +1,192 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Schr{\"o}dinger(1935)]{Schroedinger35}
+E.~Schr{\"o}dinger.
+\newblock Discussion of probability relations between separated systems.
+\newblock \emph{Math. Proc. Camb. Philos. Soc.}, 31\penalty0 (4):\penalty0
+  555--563, 1935.
+\newblock \doi{10.1017/S0305004100013554}.
+
+\bibitem[Einstein et~al.(1935)Einstein, Podolsky, and Rosen]{EPR35}
+A.~Einstein, B.~Podolsky, and N.~Rosen.
+\newblock Can quantum-mechanical description of physical reality be considered
+  complete?
+\newblock \emph{Phys. Rev.}, 47\penalty0 (10):\penalty0 777--780, 1935.
+\newblock \doi{10.1103/PhysRev.47.777}.
+
+\bibitem[Wiseman et~al.(2007)Wiseman, Jones, and Doherty]{WJD07}
+H.~M. Wiseman, S.~J. Jones, and A.~C. Doherty.
+\newblock Steering, entanglement, nonlocality, and the
+  {E}instein-{P}odolsky-{R}osen paradox.
+\newblock \emph{Phys. Rev. Lett.}, 98\penalty0 (14):\penalty0 140402, 2007.
+\newblock \doi{10.1103/PhysRevLett.98.140402}.
+\newblock arXiv:quant-ph/0612147.
+
+\bibitem[Jones et~al.(2007)Jones, Wiseman, and Doherty]{JWD07}
+S.~J. Jones, H.~M. Wiseman, and A.~C. Doherty.
+\newblock Entanglement, {E}instein-{P}odolsky-{R}osen correlations, {B}ell
+  nonlocality, and steering.
+\newblock \emph{Phys. Rev. A}, 76:\penalty0 052116, 2007.
+\newblock \doi{10.1103/PhysRevA.76.052116}.
+\newblock arXiv:0709.0390.
+
+\bibitem[Uola et~al.(2020)Uola, Costa, Nguyen, and G{\"u}hne]{UolaRMP}
+Roope Uola, Ana C.~S. Costa, H.~Chau Nguyen, and Otfried G{\"u}hne.
+\newblock Quantum steering.
+\newblock \emph{Rev. Mod. Phys.}, 92:\penalty0 015001, 2020.
+\newblock \doi{10.1103/RevModPhys.92.015001}.
+\newblock arXiv:1903.06663.
+
+\bibitem[Barrett(2002)]{Barrett02}
+Jonathan Barrett.
+\newblock Nonsequential positive-operator-valued measurements on entangled
+  mixed states do not always violate a {B}ell inequality.
+\newblock \emph{Phys. Rev. A}, 65\penalty0 (4):\penalty0 042302, 2002.
+\newblock \doi{10.1103/PhysRevA.65.042302}.
+\newblock arXiv:quant-ph/0107045.
+
+\bibitem[Almeida et~al.(2007)Almeida, Pironio, Barrett, T{\'o}th, and
+  Ac{\'i}n]{Almeida07}
+Mafalda~L. Almeida, Stefano Pironio, Jonathan Barrett, G{\'e}za T{\'o}th, and
+  Antonio Ac{\'i}n.
+\newblock Noise robustness of the nonlocality of entangled quantum states.
+\newblock \emph{Phys. Rev. Lett.}, 99\penalty0 (4):\penalty0 040403, 2007.
+\newblock \doi{10.1103/PhysRevLett.99.040403}.
+\newblock arXiv:quant-ph/0703018.
+
+\bibitem[Nguyen and G{\"u}hne(2020)]{NG20}
+H.~Chau Nguyen and Otfried G{\"u}hne.
+\newblock Some quantum measurements with three outcomes can reveal
+  nonclassicality where all two-outcome measurements fail to do so.
+\newblock \emph{Phys. Rev. Lett.}, 125:\penalty0 230402, 2020.
+\newblock \doi{10.1103/PhysRevLett.125.230402}.
+\newblock arXiv:2001.03514.
+
+\bibitem[Nguyen et~al.(2018)Nguyen, Milne, Vu, and Jevtic]{NMVJ18}
+H.~Chau Nguyen, Antony Milne, Thanh Vu, and Sania Jevtic.
+\newblock Quantum steering with positive operator valued measures.
+\newblock \emph{J. Phys. A: Math. Theor.}, 51\penalty0 (35):\penalty0 355302,
+  2018.
+\newblock \doi{10.1088/1751-8121/aad115}.
+\newblock arXiv:1706.08166.
+
+\bibitem[Nguyen et~al.(2019)Nguyen, Nguyen, and G{\"u}hne]{NNG19}
+H.~Chau Nguyen, Huy-Viet Nguyen, and Otfried G{\"u}hne.
+\newblock Geometry of {E}instein-{P}odolsky-{R}osen correlations.
+\newblock \emph{Phys. Rev. Lett.}, 122:\penalty0 240401, 2019.
+\newblock \doi{10.1103/PhysRevLett.122.240401}.
+\newblock arXiv:1808.09349.
+
+\bibitem[Zhang and Chitambar(2024)]{ZC24}
+Yujie Zhang and Eric Chitambar.
+\newblock Exact steering bound for two-qubit {W}erner states.
+\newblock \emph{Phys. Rev. Lett.}, 132\penalty0 (25):\penalty0 250201, 2024.
+\newblock \doi{10.1103/PhysRevLett.132.250201}.
+\newblock arXiv:2309.09960.
+
+\bibitem[Renner(2024)]{Renner24}
+Martin~J. Renner.
+\newblock Compatibility of generalized noisy qubit measurements.
+\newblock \emph{Phys. Rev. Lett.}, 132\penalty0 (25):\penalty0 250202, 2024.
+\newblock \doi{10.1103/PhysRevLett.132.250202}.
+\newblock arXiv:2309.12290.
+
+\bibitem[Zhang(2026)]{Zhang26}
+Yujie Zhang.
+\newblock Exact incompatibility-breaking criterion for unital qubit channels,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2607.27757}.
+\newblock arXiv:2607.27757; preprint.
+
+\bibitem[Zhang and Chen(2026)]{ZhangChen26}
+Yu-Xuan Zhang and Jing-Ling Chen.
+\newblock Exact {POVM} steering bound for high-dimensional {W}erner states,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2612.03902}.
+\newblock arXiv:2612.03902; preprint.
+
+\bibitem[Wang(2026)]{WangN21}
+X.~Wang.
+\newblock {N21}: subspace {POVM} steering bounds.
+\newblock GitHub release v1.0.0,
+  \url{https://github.com/vexpaer/justsomepaper}, 2026.
+\newblock Dec 2026; AI-assisted, unreviewed manuscript; numbers as reported on
+  the N21 page, not independently verified.
+
+\bibitem[Jia et~al.(2025)Jia, Guo, Li, Dong, and Gao]{Jia25}
+Yanning Jia, Fenzhuo Guo, Mengyan Li, Haifeng Dong, and Fei Gao.
+\newblock A general framework for constructing local hidden-state models to
+  determine the steerability, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.21848}.
+\newblock arXiv:2512.21848; preprint.
+
+\bibitem[Kotowski and Oszmaniec(2025)]{KO25}
+Micha{\l} Kotowski and Micha{\l} Oszmaniec.
+\newblock Pretty-good simulation of all quantum measurements by projective
+  measurements, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.09339}.
+\newblock arXiv:2501.09339; preprint.
+
+\bibitem[Bavaresco et~al.(2017)Bavaresco, Quintino, Guerini, Maciel,
+  Cavalcanti, and Cunha]{Bavaresco17}
+Jessica Bavaresco, Marco~T{\'u}lio Quintino, Leonardo Guerini, Thiago~O.
+  Maciel, Daniel Cavalcanti, and Marcelo~Terra Cunha.
+\newblock Most incompatible measurements for robust steering tests.
+\newblock \emph{Phys. Rev. A}, 96:\penalty0 022110, 2017.
+\newblock \doi{10.1103/PhysRevA.96.022110}.
+\newblock arXiv:1704.02994.
+
+\bibitem[Quintino et~al.(2014)Quintino, V{\'e}rtesi, and Brunner]{QVB14}
+Marco~T{\'u}lio Quintino, Tam{\'a}s V{\'e}rtesi, and Nicolas Brunner.
+\newblock Joint measurability, {E}instein-{P}odolsky-{R}osen steering, and
+  {B}ell nonlocality.
+\newblock \emph{Phys. Rev. Lett.}, 113:\penalty0 160402, 2014.
+\newblock \doi{10.1103/PhysRevLett.113.160402}.
+\newblock arXiv:1406.6976.
+
+\bibitem[Uola et~al.(2014)Uola, Moroder, and G{\"u}hne]{UMG14}
+Roope Uola, Tobias Moroder, and Otfried G{\"u}hne.
+\newblock Joint measurability of generalized measurements implies classicality.
+\newblock \emph{Phys. Rev. Lett.}, 113:\penalty0 160403, 2014.
+\newblock \doi{10.1103/PhysRevLett.113.160403}.
+\newblock arXiv:1407.2224.
+
+\bibitem[Uola et~al.(2015)Uola, Budroni, G{\"u}hne, and
+  Pellonp{\"a}{\"a}]{UBGP15}
+Roope Uola, Costantino Budroni, Otfried G{\"u}hne, and Juha-Pekka
+  Pellonp{\"a}{\"a}.
+\newblock One-to-one mapping between steering and joint measurability problems.
+\newblock \emph{Phys. Rev. Lett.}, 115:\penalty0 230402, 2015.
+\newblock \doi{10.1103/PhysRevLett.115.230402}.
+\newblock arXiv:1507.08633.
+
+\bibitem[Quintino et~al.(2015)Quintino, V{\'e}rtesi, Cavalcanti, Augusiak,
+  Demianowicz, Ac{\'i}n, and Brunner]{Quintino15}
+Marco~T{\'u}lio Quintino, Tam{\'a}s V{\'e}rtesi, Daniel Cavalcanti, Remigiusz
+  Augusiak, Maciej Demianowicz, Antonio Ac{\'i}n, and Nicolas Brunner.
+\newblock Inequivalence of entanglement, steering, and {B}ell nonlocality for
+  general measurements.
+\newblock \emph{Phys. Rev. A}, 92:\penalty0 032107, 2015.
+\newblock \doi{10.1103/PhysRevA.92.032107}.
+\newblock arXiv:1501.03332.
+
+\bibitem[Strassen(1965)]{Strassen65}
+V.~Strassen.
+\newblock The existence of probability measures with given marginals.
+\newblock \emph{Ann. Math. Statist.}, 36\penalty0 (2):\penalty0 423--439, 1965.
+\newblock \doi{10.1214/aoms/1177700153}.
+
+\bibitem[Bruneton(2026)]{OQP_N21}
+Jean-Philippe Bruneton.
+\newblock {N21}: {POVM} steering threshold of two-qutrit isotropic and {W}erner
+  states.
+\newblock Open Quantum Problems, \url{https://openquantumproblems.com/p/N21},
+  2026.
+\newblock Maintainer-curated, AI-assisted catalogue; not peer reviewed.
+
+\end{thebibliography}

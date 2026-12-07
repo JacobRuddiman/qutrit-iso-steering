@@ -1,0 +1,16 @@
+mass of label j per plane: (2*a + c0 + 2*c2)/2
+++ : (alpha + 2)*(3*a + c0 + 3*c2)/4   -- : -(alpha - 2)*(3*a + c0 + 3*c2)/4   off (x sqrt c): a/2
+plane moments agree with RESULT.md (II): g'/2 Q + alpha g'/4 n.sigma + a/2 (P_j+P_k-Q)
+EXACT OK  ONB                          n=3 pairs=3  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  tetra4                       n=4 pairs=6  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  tetra4                       n=4 pairs=6  kappa=1 a=2/5  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  tetra4                       n=4 pairs=6  kappa=12/11 a=9/22  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  SIC9 (Hesse)                 n=9 pairs=36  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  P_e+trine                    n=4 pairs=6  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  split ONB 2.01 deg           n=4 pairs=6  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  split ONB 2.01 deg           n=4 pairs=6  kappa=1 a=2/5  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  split ONB 2.01 deg           n=4 pairs=6  kappa=12/11 a=9/22  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  split ONB 22.6 deg           n=4 pairs=6  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  ONB + repeated vector        n=4 pairs=5  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+EXACT OK  two ONBs (real rotation 3-4-5) n=6 pairs=14  kappa=3/4 a=3/8  (tight, pair weights, tightness identity, L(M), source, masses, stationarity = 0 exactly)
+exit 0

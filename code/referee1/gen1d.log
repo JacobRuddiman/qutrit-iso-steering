@@ -1,0 +1,15 @@
+exp(0.7x-0.4y)cos(1.3x+0.2)        v=0.25  singular: lhs 0.187375144085 rhs 0.187375144085 diff 5.6e-17 (without boundary term the diff would be -0.245) | delta=0.3 diff 2.8e-17 | delta=0.01 diff 5.6e-17
+exp(0.7x-0.4y)cos(1.3x+0.2)        v=1.7   singular: lhs -0.347074143043 rhs -0.347074143043 diff 5.6e-17 (without boundary term the diff would be -1.666) | delta=0.3 diff 1.7e-16 | delta=0.01 diff 3.9e-16
+1/(1+(x-0.6)^2+(y+0.9)^2)          v=0.25  singular: lhs 0.034853116370 rhs 0.034853116370 diff 4.9e-17 (without boundary term the diff would be -0.115) | delta=0.3 diff 4.9e-17 | delta=0.01 diff 6.9e-17
+1/(1+(x-0.6)^2+(y+0.9)^2)          v=1.7   singular: lhs -0.024167076454 rhs -0.024167076454 diff 6.9e-17 (without boundary term the diff would be -0.783) | delta=0.3 diff 8.3e-17 | delta=0.01 diff 2.3e-16
+tanh(x+2y) + x^3 y                 v=0.25  singular: lhs 0.000000000000 rhs -0.000000000000 diff 1.7e-17 (without boundary term the diff would be -0.000) | delta=0.3 diff 9.6e-18 | delta=0.01 diff 1.9e-17
+tanh(x+2y) + x^3 y                 v=1.7   singular: lhs 0.000000000000 rhs -0.000000000000 diff 1.2e-16 (without boundary term the diff would be -0.000) | delta=0.3 diff 7.3e-17 | delta=0.01 diff 1.2e-16
+sin(2x) exp(-y^2) + 1              v=0.25  singular: lhs -0.000000000000 rhs -0.000000000000 diff 8.1e-17 (without boundary term the diff would be -0.250) | delta=0.3 diff 1.0e-16 | delta=0.01 diff 1.6e-16
+sin(2x) exp(-y^2) + 1              v=1.7   singular: lhs 0.000000000000 rhs -0.000000000000 diff 2.6e-16 (without boundary term the diff would be -1.700) | delta=0.3 diff 1.1e-16 | delta=0.01 diff 4.1e-16
+x (odd, phase sensitive)           v=0.25  singular: lhs 0.000000000000 rhs 0.000000000000 diff 8.8e-18 (without boundary term the diff would be -0.000) | delta=0.3 diff 4.3e-18 | delta=0.01 diff 7.9e-18
+x (odd, phase sensitive)           v=1.7   singular: lhs 0.000000000000 rhs -0.000000000000 diff 6.3e-17 (without boundary term the diff would be -0.000) | delta=0.3 diff 2.8e-17 | delta=0.01 diff 5.0e-17
+cos(3 atan-free: x^2-y^2)+x y^2    v=0.25  singular: lhs 0.191941738242 rhs 0.191941738242 diff -1.7e-16 (without boundary term the diff would be -0.250) | delta=0.3 diff -1.7e-16 | delta=0.01 diff -1.1e-16
+cos(3 atan-free: x^2-y^2)+x y^2    v=1.7   singular: lhs -0.232753429038 rhs -0.232753429038 diff -1.4e-16 (without boundary term the diff would be -1.700) | delta=0.3 diff 0.0e+00 | delta=0.01 diff 1.4e-16
+h_delta: mass 1.000000000000  mean X 0.461455  (delta = 0.5)
+h_delta: mass 1.000000000000  mean X 0.040785  (delta = 0.01)
+h_delta: mass 1.000000000000  mean X 0.000863  (delta = 0.0001)

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+code/referee1/tp_sim
+code/referee1/tp_sim2
+code/referee1/out/

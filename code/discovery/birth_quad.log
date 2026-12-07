@@ -1,0 +1,16 @@
+kappa=0.7500 a=0.3750 ONB            max|stationarity residual|/p_a = 3.33e-15   max|mass/p_a - 1| = 2.44e-15
+kappa=0.7500 a=0.3750 tetra4         max|stationarity residual|/p_a = 1.67e-15   max|mass/p_a - 1| = 1.55e-15
+kappa=0.7500 a=0.3750 Pe+trine       max|stationarity residual|/p_a = 5.33e-15   max|mass/p_a - 1| = 3.00e-15
+kappa=0.7500 a=0.3750 ONBsplit5deg   max|stationarity residual|/p_a = 9.40e-15   max|mass/p_a - 1| = 2.11e-15
+kappa=0.7500 a=0.3750 ONBsplit40deg  max|stationarity residual|/p_a = 7.03e-15   max|mass/p_a - 1| = 1.78e-15
+kappa=0.7500 a=0.3750 Haar n=5       max|stationarity residual|/p_a = 6.03e-15   max|mass/p_a - 1| = 1.55e-15
+kappa=0.7500 a=0.3750 nearONB n=5    max|stationarity residual|/p_a = 2.66e-15   max|mass/p_a - 1| = 1.33e-15
+kappa=0.7500 a=0.3750 Haar n=6       max|stationarity residual|/p_a = 2.54e-15   max|mass/p_a - 1| = 1.67e-15
+kappa=1.0000 a=0.4000 ONB            max|stationarity residual|/p_a = 5.33e-15   max|mass/p_a - 1| = 2.44e-15
+kappa=1.0000 a=0.4000 tetra4         max|stationarity residual|/p_a = 1.33e-15   max|mass/p_a - 1| = 1.55e-15
+kappa=1.0000 a=0.4000 Pe+trine       max|stationarity residual|/p_a = 3.66e-15   max|mass/p_a - 1| = 3.00e-15
+kappa=1.0000 a=0.4000 ONBsplit5deg   max|stationarity residual|/p_a = 7.99e-15   max|mass/p_a - 1| = 2.00e-15
+kappa=1.0000 a=0.4000 ONBsplit40deg  max|stationarity residual|/p_a = 2.15e-15   max|mass/p_a - 1| = 2.00e-15
+kappa=1.0000 a=0.4000 Haar n=5       max|stationarity residual|/p_a = 2.49e-15   max|mass/p_a - 1| = 1.22e-15
+kappa=1.0000 a=0.4000 nearONB n=5    max|stationarity residual|/p_a = 3.72e-15   max|mass/p_a - 1| = 4.44e-15
+kappa=1.0000 a=0.4000 Haar n=6       max|stationarity residual|/p_a = 1.83e-15   max|mass/p_a - 1| = 1.78e-15

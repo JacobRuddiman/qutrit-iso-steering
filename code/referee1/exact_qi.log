@@ -1,0 +1,12 @@
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=3/4 a=3/8
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=1 a=2/5
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=12/11 a=9/22
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=3/4 a=3/8
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=1 a=2/5
+EXACT OK  Cayley Q(i) n=4    n=4 pairs=6 kappa=12/11 a=9/22
+EXACT OK  Cayley Q(i) n=5    n=5 pairs=10 kappa=3/4 a=3/8
+EXACT OK  Cayley Q(i) n=5    n=5 pairs=10 kappa=1 a=2/5
+EXACT OK  Cayley Q(i) n=5    n=5 pairs=10 kappa=12/11 a=9/22
+EXACT OK  Cayley Q(i) n=7    n=7 pairs=21 kappa=3/4 a=3/8
+EXACT OK  Cayley Q(i) n=12   n=12 pairs=66 kappa=3/4 a=3/8
+EXACT OK  Cayley Q(i) n=20   n=20 pairs=190 kappa=3/4 a=3/8
