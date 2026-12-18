@@ -1,8 +1,6 @@
-% refs.bib -- exactly the 24 references listed in the paper, in the paper's order.
-% Entries copied verbatim from cite_check/refs_verified.bib (verified 7 Dec 2026),
-% except: note fields shortened to the arXiv identifier (internal verification remarks removed),
-% url fields added to the four arXiv-only entries, and WangN21 added as a misc entry
-% (not in refs_verified.bib; see NOTES.md).
+% refs.bib for v1.1. Entries from the v1.0 refs.bib (themselves copied from the verified bibliography),
+% plus Werner89 from cite_check/refs_verified.bib and the textbooks/Kiukas17 cited in the appendices.
+
 
 @article{Schroedinger35,
   author  = {Schr{\"o}dinger, E.},
@@ -143,35 +141,19 @@
 }
 
 @misc{Zhang26,
-  author = {Zhang, Yujie},
-  title  = {Exact Incompatibility-Breaking Criterion for Unital Qubit Channels},
-  year   = {2026},
-  note   = {arXiv:2607.27757; preprint},
-  url    = {https://arxiv.org/abs/2607.27757}
+  author       = {Zhang, Yujie},
+  title        = {Exact Incompatibility-Breaking Criterion for Unital Qubit Channels},
+  year         = {2026},
+  howpublished = {arXiv:2607.27757 [quant-ph] (v1, 30 July 2026); preprint},
+  url          = {https://arxiv.org/abs/2607.27757}
 }
 
 @misc{ZhangChen26,
-  author = {Zhang, Yu-Xuan and Chen, Jing-Ling},
-  title  = {Exact {POVM} Steering Bound for High-Dimensional {W}erner States},
-  year   = {2026},
-  note   = {arXiv:2612.03902; preprint},
-  url    = {https://arxiv.org/abs/2612.03902}
-}
-
-@misc{Jia25,
-  author = {Jia, Yanning and Guo, Fenzhuo and Li, Mengyan and Dong, Haifeng and Gao, Fei},
-  title  = {A General Framework for Constructing Local Hidden-state Models to Determine the Steerability},
-  year   = {2025},
-  note   = {arXiv:2512.21848; preprint},
-  url    = {https://arxiv.org/abs/2512.21848}
-}
-
-@misc{KO25,
-  author = {Kotowski, Micha{\l} and Oszmaniec, Micha{\l}},
-  title  = {Pretty-good simulation of all quantum measurements by projective measurements},
-  year   = {2025},
-  note   = {arXiv:2501.09339; preprint},
-  url    = {https://arxiv.org/abs/2501.09339}
+  author       = {Zhang, Yu-Xuan and Chen, Jing-Ling},
+  title        = {Exact {POVM} Steering Bound for High-Dimensional {W}erner States},
+  year         = {2026},
+  howpublished = {arXiv:2612.03902 [quant-ph] (v1, 3 December 2026); preprint, not peer reviewed},
+  url          = {https://arxiv.org/abs/2612.03902}
 }
 
 @article{Bavaresco17,
@@ -229,29 +211,142 @@
   note   = {arXiv:1501.03332}
 }
 
-@article{Strassen65,
-  author  = {Strassen, V.},
-  title   = {The existence of probability measures with given marginals},
-  journal = {Ann. Math. Statist.},
-  volume  = {36},
-  number  = {2},
-  pages   = {423--439},
-  year    = {1965},
-  doi     = {10.1214/aoms/1177700153}
-}
-
 @misc{OQP_N21,
   author       = {Bruneton, Jean-Philippe},
   title        = {{N21}: {POVM} steering threshold of two-qutrit isotropic and {W}erner states},
   howpublished = {Open Quantum Problems, \url{https://openquantumproblems.com/p/N21}},
   year         = {2026},
-  note   = {Maintainer-curated, AI-assisted catalogue; not peer reviewed}
+  note         = {Maintainer-curated, AI-assisted catalogue; not peer reviewed. Accessed: ADD DATE}
 }
 
 @misc{WangN21,
-  author       = {Wang, X.},
+  author       = {Wang, Ximing},
   title        = {{N21}: subspace {POVM} steering bounds},
-  howpublished = {GitHub release v1.0.0, \url{https://github.com/vexpaer/justsomepaper}},
+  howpublished = {GitHub repository vexpaer/justsomepaper, \url{https://github.com/vexpaer/justsomepaper}; submission PC-1742, OpenRSI-Foundation/physics-commons issue \#828, 13--14 Dec 2026},
   year         = {2026},
-  note         = {Dec 2026; AI-assisted, unreviewed manuscript; numbers as reported on the N21 page, not independently verified}
+  note         = {AI-assisted, unreviewed manuscript; finite-outcome POVMs only; value $8275/23328$ for $d=3$ not independently verified. CHECK: release tag and exact title against the repository}
+}
+
+@article{Werner89,
+  author  = {Werner, Reinhard F.},
+  title   = {Quantum states with {E}instein-{P}odolsky-{R}osen correlations admitting a hidden-variable model},
+  journal = {Phys. Rev. A},
+  volume  = {40},
+  number  = {8},
+  pages   = {4277--4281},
+  year    = {1989},
+  doi     = {10.1103/PhysRevA.40.4277}
+}
+
+@article{Kiukas17,
+  author  = {Kiukas, Jukka and Budroni, Costantino and Uola, Roope and Pellonp{\"a}{\"a}, Juha-Pekka},
+  title   = {Continuous-variable steering and incompatibility via state-channel duality},
+  journal = {Phys. Rev. A},
+  volume  = {96},
+  number  = {4},
+  pages   = {042331},
+  year    = {2017},
+  doi     = {10.1103/PhysRevA.96.042331},
+  note    = {arXiv:1704.05734}
+}
+
+@book{Rudin91,
+  author    = {Rudin, Walter},
+  title     = {Functional Analysis},
+  edition   = {2nd},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {1991},
+  isbn      = {978-0-07-061988-3}
+}
+
+@book{RudinRCA87,
+  author    = {Rudin, Walter},
+  title     = {Real and Complex Analysis},
+  edition   = {3rd},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {1987},
+  note      = {Riesz representation theorem: Thm 2.14 (positive functionals on $C_c$) and Thm 6.19 (dual of $C_0(X)$, with uniqueness)}
+}
+
+@book{Billingsley99,
+  author    = {Billingsley, Patrick},
+  title     = {Convergence of Probability Measures},
+  edition   = {2nd},
+  publisher = {Wiley},
+  address   = {New York},
+  year      = {1999},
+  series    = {Wiley Series in Probability and Statistics},
+  isbn      = {0-471-19745-9}
+}
+
+@book{Kallenberg02,
+  author    = {Kallenberg, Olav},
+  title     = {Foundations of Modern Probability},
+  edition   = {2nd},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2002},
+  series    = {Probability and Its Applications},
+  isbn      = {0-387-95313-2}
+}
+
+@book{Davis93,
+  author    = {Davis, M. H. A.},
+  title     = {Markov Models and Optimization},
+  publisher = {Chapman \& Hall},
+  address   = {London},
+  year      = {1993},
+  series    = {Monographs on Statistics and Applied Probability},
+  number    = {49},
+  isbn      = {0-412-31410-X}
+}
+
+@book{Norris97,
+  author    = {Norris, J. R.},
+  title     = {Markov Chains},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {1997},
+  series    = {Cambridge Series in Statistical and Probabilistic Mathematics},
+  number    = {2},
+  isbn      = {0-521-48181-3}
+}
+
+% ---- suggested additions (not cited in v1.1 yet) ----
+
+@article{JPV08,
+  author  = {Jen{\v c}ov{\'a}, Anna and Pulmannov{\'a}, Sylvia and Vincekov{\'a}, Elena},
+  title   = {Sharp and Fuzzy Observables on Effect Algebras},
+  journal = {Int. J. Theor. Phys.},
+  volume  = {47},
+  pages   = {125--148},
+  year    = {2008},
+  doi     = {10.1007/s10773-007-9396-0},
+  note    = {arXiv:math-ph/0701032; weak Markov kernels in Sec.~4.2. CHECK end page 148 (not seen)}
+}
+
+@misc{Yang26,
+  author       = {Yang, Xuhao},
+  title        = {Steering Thresholds for Two-Qutrit Isotropic States},
+  year         = {2026},
+  howpublished = {Zenodo preprint, doi:10.5281/zenodo.24978588 (8 December 2026)},
+  note         = {Reports all-POVM unsteerability of the two-qutrit isotropic state up to $4421/12500\approx0.3537$; seen only through an index page, not the Zenodo record. CHECK}
+}
+
+@misc{Jia25,
+  author       = {Jia, Yanning and Guo, Fenzhuo and Li, Mengyan and Dong, Haifeng and Gao, Fei},
+  title        = {A General Framework for Constructing Local Hidden-state Models to Determine the Steerability},
+  year         = {2025},
+  howpublished = {arXiv:2512.21848 [quant-ph]},
+  note         = {Conjectures a POVM threshold near $0.3$ for two-qutrit isotropic states (Sec.~V.B, per earlier check)}
+}
+
+@misc{KO25,
+  author       = {Kotowski, Micha{\l} and Oszmaniec, Micha{\l}},
+  title        = {Pretty-good simulation of all quantum measurements by projective measurements},
+  year         = {2025},
+  howpublished = {arXiv:2501.09339 [quant-ph] (v1, 16 January 2025)},
+  note         = {Depolarising noise with $d$-independent visibility ($c=0.02$ per earlier check) lets every POVM be simulated by projective ones}
 }

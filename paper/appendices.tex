@@ -1,0 +1,620 @@
+% ===================================================================
+% Appendices A-G for v1.1 of
+%   "Exact POVM Steering Bound for Two-Qutrit Isotropic States"
+% Draft of 18 Dec 2026. Mathematical appendices only; main text to be
+% rewritten separately. Every algebraic identity below is checked in exact
+% arithmetic by verify_appendices.py (log: verify_appendices.log).
+%
+% Requires: amsmath, amssymb, amsthm, and theorem environments
+%   lemma, proposition, theorem, corollary, definition, remark
+% numbered within section. Macros are provided below if missing.
+% ===================================================================
+\providecommand{\id}{\mathbb{I}}
+\providecommand{\ind}{\mathbf 1}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\tr}{\mathrm{tr}}
+\providecommand{\Tr}{\mathrm{Tr}}
+\providecommand{\ket}[1]{|#1\rangle}
+\providecommand{\bra}[1]{\langle #1|}
+\providecommand{\proj}[1]{|#1\rangle\langle #1|}
+\providecommand{\Pp}{P^{\perp}}
+\providecommand{\Xp}{X^{\perp}}
+\providecommand{\birth}{\mu^{\mathrm{birth}}}
+\providecommand{\cL}{\mathcal{L}}
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cT}{\mathcal{T}}
+\providecommand{\cW}{\mathcal{W}}
+\providecommand{\cZ}{\mathcal{Z}}
+\providecommand{\cP}{\mathcal{P}}
+\providecommand{\cC}{\mathcal{C}}
+\providecommand{\cS}{\mathcal{S}}
+\providecommand{\Exp}{\mathrm{Exp}(1)}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\diam}{\operatorname{diam}}
+
+\appendix
+
+\section*{Recap of notation and construction}
+\addcontentsline{toc}{section}{Recap of notation and construction}
+
+The symbols below are those of Table~\ref{tab:notation}; each has one meaning throughout the paper. We recall the ones the appendices use. Symbols that occur only in the appendices are listed in Table~\ref{tab:notationapp}.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+$\gamma_a$ & label-$a$ part of the law of $Z$ & App.~\ref{app:E}\\
+$G,J,\Lambda,K,R$ & first-event occupation, kick kernel, rate multiplier, kick-then-run, total occupation & App.~\ref{app:D}\\
+$\Upsilon_s$, $\beta$, $T_n$, $N$, $\mu^{(n)}$ & integrated rate, phase shift of a kick, kick times, number of kicks, law after $n$ kicks & App.~\ref{app:D}\\
+$C_{jk}$, $\tilde Q_{jk}$ & $(1-c_{jk})\Pp_{jk}$; $(1-c_{jk})Q_{jk}$ & App.~\ref{app:B}, App.~\ref{app:C}\\
+$e_\pm$, $n_j$, $m$, $\sigma_x,\sigma_y,\sigma_z$ & eigenvectors of $P_j-P_k$ in $V_{jk}$; Bloch vectors of $P_j$ and of $yy^\dagger$; Pauli matrices (subscripts $x,y,z$ only) & App.~\ref{app:C}\\
+$X_\pm$, $r_y$, $\ell_j$, $\Psi$, $\bar v$, $S_{j|jk}$ & plane coordinates, $|y|^2$, label weight, bias product, $\nu_0+3\nu_1$, one-plane moment & App.~\ref{app:C}\\
+$\bar\Gamma_n$, $\varepsilon_n$, $\cZ_{jk}$ & rate bound between kicks, i.i.d.\ $\Exp$ variables, the set $\{w_{jk}=0\}$ & App.~\ref{app:D}\\
+$\Theta(z,x)$ & $\bra xD(zz^\dagger)\ket x$ & App.~\ref{app:F}\\
+$\vartheta$, $W$, $\cW$, $\varpi$, $\Pi$, $\Xi$, $s_\eta$, $U_i$, $\cS_n$, $\mathcal M$ & objects of the closure arguments (finite and general outcome spaces) & App.~\ref{app:A}\\
+\bottomrule
+\end{tabularx}
+\caption{Symbols used only in the appendices.}
+\label{tab:notationapp}
+\end{table}
+
+\paragraph{State and measurements.}
+$\eta$ is the visibility in $\rho_\eta=\eta\proj{\Phi^+}+(1-\eta)\id/9$, $\ket{\Phi^+}=(\ket{11}+\ket{22}+\ket{33})/\sqrt3$.
+Outcome labels and frame indices are $a,j,k,l$.
+A rank-one POVM is $E_a=3p_aP_a$ with $P_a=\proj{\varphi_a}$, unit vectors $\varphi_a\in\C^3$, weights $p_a>0$, $\sum_ap_a=1$ and $\sum_a p_aP_a=\id/3$ (the tight-frame condition \eqref{eq:tight});
+i.e.\ $(p_a,\varphi_a)$ is a weighted tight frame. $\E$ denotes expectation.
+The hidden states are unit vectors $\lambda\in S^5\subset\C^3$, with
+$\varsigma$ the uniform (Haar) probability measure on $S^5$.
+
+\paragraph{Gaussian and coordinates.}
+$\gamma$ is the standard complex Gaussian on $\C^3$, with density $\pi^{-3}e^{-|z|^2}$, so $\E_\gamma zz^\dagger=\id$;
+$r=|z|^2$; $X_j(z)=|\langle\varphi_j,z\rangle|^2=\tr(P_jzz^\dagger)$;
+$c_{jk}=|\langle\varphi_j,\varphi_k\rangle|^2$.
+We identify $\C^3$ with $\R^6$; $\nabla$ is the real gradient and $z\cdot\nabla f$ means $x\cdot\nabla_xf$.
+
+\paragraph{Pairs.}
+$\cP$ is the set of unordered pairs $\{j,k\}$, $j\ne k$, with $c_{jk}<1$.
+For $\{j,k\}\in\cP$: $Q_{jk}$ is the projector onto $V_{jk}=\mathrm{span}(\varphi_j,\varphi_k)$;
+$u_{jk}$ is a unit normal of $V_{jk}$ (unique up to a phase because $d=3$);
+$\Pp_{jk}=\proj{u_{jk}}=\id-Q_{jk}$;
+$y_{jk}(z)=Q_{jk}z$, $w_{jk}(z)=\langle u_{jk},z\rangle$, $\Xp_{jk}(z)=|w_{jk}(z)|^2$;
+\[
+\pi_{jk}=3p_jp_k(1-c_{jk}),\qquad
+v_{jk}(z)=\nu_0+\nu_1\big(X_j(z)+X_k(z)\big),\qquad \nu_0=\tfrac14,\ \nu_1=\tfrac38 ,
+\]
+$\alpha_{jk}=\sqrt{1-c_{jk}}$ (label bias). Distinct pairs may share a normal (coplanar triples); they are still treated as distinct pairs.
+Because $\varphi_j,\varphi_k\perp u_{jk}$, $v_{jk}(z)=v_{jk}(y_{jk}(z))$ depends on $z$ only through its in-plane part.
+
+\paragraph{Constants.}
+$\kappa=3/4$ (so the flow $\dot z=-\kappa z/6=-z/8$), $\nu_0=1-\kappa$, $\nu_1=\kappa/2$, and for a step $h>0$
+\[
+\tau_h=\frac{h}{e^h-1}\in(0,1),\qquad \tau_h\to1\ (h\to0).
+\]
+
+\paragraph{Frame pinching.}
+$D(M)=\sum_jp_jP_jMP_j$ for $M\in M_3(\C)$, and $F_a=D(P_a)=\sum_jp_jc_{aj}P_j$.
+
+\paragraph{The construction (recap).} Fix $h>0$. The process produces a label $A$ and a vector $Z\in\C^3$.
+\begin{enumerate}
+\item \emph{Birth.} Choose $\{j,k\}\in\cP$ with probability $\pi_{jk}$. Draw $y\in V_{jk}$ with density $v_{jk}(y)$ relative to the standard complex Gaussian of $V_{jk}\cong\C^2$. Independently draw $w\in\C$ with uniform phase and $|w|^2$ distributed as $\Exp$ conditioned on $|w|^2\le h$. Start at $z_0=y+w\,u_{jk}$. Set $A=j$ with probability $\tfrac12\big(1+\alpha_{jk}\sgn(X_j(y)-X_k(y))\big)$ and $A=k$ otherwise. The joint law of $(z_0,A)$ defines the \emph{birth law} $\birth_h(\cdot)=\Pr(z_0\in\cdot)$ and its labelled parts $\birth_{h,a}(\cdot)=\Pr(z_0\in\cdot,\,A=a)$.
+\item \emph{Evolution.} Between kicks $z$ follows $\dot z=-z/8$. Pair $\{j,k\}$ kicks at rate
+$\Gamma_{jk}(z)=\pi_{jk}v_{jk}(z)/(e^h-1)$. A kick moves $z$ to $z^{+}_{jk}$ or $z^{-}_{jk}$ with probability $1/2$ each. Here $z^{\pm}_{jk}=z\pm i\sqrt h\,\hat w_{jk}(z)\,u_{jk}$ is the kick map \eqref{eq:jumpmap}, with $\hat w=w/|w|$ for $w\ne0$ and the convention $\hat 0:=1$.
+The label never changes.
+\item \emph{Output.} At an independent time $\zeta\sim\Exp$ return $(A,Z)=(A,z_\zeta)$.
+\end{enumerate}
+The labelled second moments are $M_a(h)=\E[ZZ^\dagger\ind_{A=a}]$, and the target is
+$M_a^\star=p_a\big(\tfrac7{12}\id+\tfrac54P_a\big)$.
+The convention $\hat0=1$ is never used with positive probability (Corollary~\ref{cor:null}).
+
+% ===================================================================
+\section{Reduction to a Gaussian moment problem, and closure}\label{app:A}
+
+This appendix proves Lemma~\ref{lem:reduce2}. Part~(b) is Proposition~\ref{prop:finiteclosure}. Part~(a) follows from Corollary~\ref{cor:finite}, Proposition~\ref{prop:general} and the explicit model~\eqref{eq:lowmodel}. The Gaussian reduction, Lemma~\ref{lem:reduction}, is proved in full in Section~\ref{sec:reduction} and is not repeated.
+
+\subsection{Definitions}
+
+Alice measures a POVM $E$ on an outcome space $(\Omega,\Sigma)$; Bob's unnormalised conditional states form the \emph{assemblage}
+$\sigma(B)=\Tr_1[(E(B)\otimes\id)\rho_\eta]$, $B\in\Sigma$. For finite $\Omega$ we write $\sigma_a=\sigma(\{a\})$.
+
+\begin{definition}[LHS model with the Haar ensemble]\label{def:lhs}
+A \emph{weak Markov kernel} is a map $B\mapsto q(B|\cdot)$ from $\Sigma$ to $L^\infty(S^5,\varsigma)$ with $0\le q(B|\cdot)\le1$ and $q(\Omega|\cdot)=1$, such that $q(\bigcup_nB_n|\cdot)=\sum_nq(B_n|\cdot)$ $\varsigma$-a.e.\ for every disjoint sequence $(B_n)$.
+The POVM $E$ \emph{admits an LHS model with the Haar ensemble} for $\rho_\eta$, and hence does not steer it, if there is a weak Markov kernel $q$ such that
+\begin{equation}\label{eq:lhs}
+\sigma(B)=\int_{S^5}q(B|\lambda)\,\proj\lambda\,\varsigma(d\lambda)\qquad\text{for all }B\in\Sigma .
+\end{equation}
+If moreover $q(\cdot|\lambda)$ is a probability measure for every $\lambda$ and $\lambda\mapsto q(B|\lambda)$ is measurable, $q$ is a (genuine) \emph{Markov kernel}.
+For finite or countable $\Omega$ the two notions agree, and \eqref{eq:lhs} reads $\sigma_a=\int q(a|\lambda)\proj\lambda\,\varsigma(d\lambda)$ with $q(a|\lambda)\ge0$, $\sum_aq(a|\lambda)=1$.
+\end{definition}
+
+The parent ensemble $(S^5,\varsigma,\lambda\mapsto\proj\lambda)$ is the same for every POVM, as an LHS model requires. A response may depend on the global phase of $\lambda$; averaging it over that phase gives a response on $\mathbb{C}P^2$ with the same assemblage, since $\proj\lambda$ does not depend on the phase. The weak-kernel form is the one used for continuous outcomes in~\cite{Kiukas17}.
+
+\paragraph{The assemblage and the transpose.}
+Since $\Tr_1[(M\otimes\id)\proj{\Phi^+}]=M^T/3$ and $\Tr_1[(M\otimes\id)\id/9]=\tr(M)\id/9$ for every $3\times3$ matrix $M$, the assemblage is
+$\sigma(B)=\frac{1-\eta}{9}\tr E(B)\,\id+\frac{\eta}{3}E(B)^T$, which is \eqref{eq:assemblage} of Section~\ref{sec:setup}.
+For $E_a=3p_aP_a$ this is $\sigma_a=p_a\big[(1-\eta)\id/3+\eta P_a^T\big]$.
+For a Hermitian projector, $P_a^T=\overline{P_a}=\proj{\bar\varphi_a}$, the projector onto the complex-conjugate vector.
+The conjugate frame $(p_a,\bar\varphi_a)$ is again tight with the same weights, because $\sum_ap_a\overline{P_a}=\overline{\id/3}=\id/3$.
+So it suffices to build, for every tight frame, a model with $P_a$ in place of $P_a^T$ and then to apply it to the conjugate frame.
+The vector $\ket{\Phi^+}$ is invariant under the swap of the two qutrits, hence so is $\rho_\eta$; a model for Alice steering Bob is therefore also a model for Bob steering Alice.
+
+\subsection{All finite POVMs, and \texorpdfstring{$0\le\eta<5/12$}{0 <= eta < 5/12}}
+
+\paragraph{Rank-one splitting.} Let $\{E_a\}$ be a finite POVM. Write each nonzero $E_a$ in spectral form, $E_a=\sum_k3p_{ak}\proj{\varphi_{ak}}$ with $p_{ak}>0$ and $\varphi_{ak}$ orthonormal for fixed $a$. The refined POVM $E_{ak}=3p_{ak}\proj{\varphi_{ak}}$ is rank-one; $\sum_{a,k}p_{ak}=\tr\id/3=1$ and $\sum_{a,k}p_{ak}\proj{\varphi_{ak}}=\id/3$, so $(p_{ak},\varphi_{ak})$ is a tight frame (repeated or parallel vectors are allowed; see Appendix~\ref{app:B}). If $q((a,k)|\lambda)$ is a model for the refined POVM, then $q(a|\lambda)=\sum_kq((a,k)|\lambda)$ (and $q(a|\lambda)=0$ if $E_a=0$) is a model for $E$, because \eqref{eq:assemblage} is linear in $E$.
+
+\paragraph{Mixing.} Let $q_{5/12}$ be a model at $\eta=5/12$ and $0\le\eta<5/12$. Put
+$q_\eta(a|\lambda)=\tfrac{12\eta}{5}\,q_{5/12}(a|\lambda)+\big(1-\tfrac{12\eta}{5}\big)\tr(E_a)/3$, a convex combination of two responses. Since $\int\proj\lambda\,\varsigma(d\lambda)=\id/3$, and the model at $5/12$ gives $\tfrac{7}{108}\tr(E_a)\id+\tfrac{5}{36}E_a^T$,
+\[
+\int q_\eta(a|\lambda)\proj\lambda\,\varsigma(d\lambda)=\Big[\tfrac{12\eta}{5}\cdot\tfrac{7}{108}+\big(1-\tfrac{12\eta}{5}\big)\tfrac19\Big]\tr(E_a)\id+\tfrac\eta3E_a^T=\tfrac{1-\eta}{9}\tr(E_a)\id+\tfrac\eta3E_a^T ,
+\]
+because $\tfrac{12}{5}(\tfrac{7}{108}-\tfrac{12}{108})=-\tfrac19$. So $q_\eta$ is a model at $\eta$.
+
+\subsection{An explicit model for \texorpdfstring{$-1/8\le\eta\le1/4$}{-1/8 <= eta <= 1/4}}
+
+$\rho_\eta\ge0$ exactly for $-1/8\le\eta\le1$ (the eigenvalue on $\ket{\Phi^+}$ is $\eta+(1-\eta)/9$). For $-1/8\le\eta\le1/4$ and any POVM $E$ on any measurable space put
+\begin{equation}\label{eq:lowmodel}
+q(B|\lambda)=(1-4\eta)\,\frac{\tr E(B)}3+4\eta\,\bra\lambda E(B)^T\ket\lambda .
+\end{equation}
+For each $\lambda$ this is countably additive in $B$ with $q(\Omega|\lambda)=1$. It is nonnegative: for $0\le\eta\le1/4$ both terms are; for $-1/8\le\eta<0$ use $\bra\lambda E(B)^T\ket\lambda\le\tr E(B)$, so $q\ge\tr E(B)\big[(1-4\eta)/3+4\eta\big]=\tr E(B)(1+8\eta)/3\ge0$. Hence $q$ is a Markov kernel. For the complex Gaussian, $\E[zz^\dagger\,z^\dagger Mz]=M+\tr(M)\id$ and $\E r^2=12$, so by the polar decomposition $\int\proj\lambda\bra\lambda M\ket\lambda\varsigma(d\lambda)=(M+\tr(M)\id)/12$. Therefore
+\[
+\int q(B|\lambda)\proj\lambda\,\varsigma(d\lambda)=\frac{1-4\eta}{9}\tr E(B)\id+\frac{\eta}{3}\big(E(B)^T+\tr E(B)\id\big)=\sigma(B).
+\]
+(For $0\le\eta\le1/4$ one may alternatively cite separability.)
+
+\subsection{Closure for finitely many outcomes}
+
+\begin{proposition}[finite-outcome closure]\label{prop:finiteclosure}
+Fix a tight frame with $n$ outcomes. Suppose that for every $h>0$ there is $(A^h,Z^h)$ with $Z^h\sim\gamma$ and $M_a(h)=\E[Z^hZ^{h\dagger}\ind_{A^h=a}]\to M_a^\star$ as $h\to0$. Then there is $(A,Z)$ with $Z\sim\gamma$ and $\E[ZZ^\dagger\ind_{A=a}]=M_a^\star$ exactly.
+\end{proposition}
+
+\begin{proof}
+Let $\cS_n=\{g\in L^\infty(\gamma;\R^n):g_a\ge0,\ \sum_ag_a=1\ \gamma\text{-a.e.}\}$. It is bounded and weak-$*$ closed in $L^\infty(\gamma;\R^n)=L^1(\gamma;\R^n)^*$ (it is an intersection of sets $\{g:\int g_a\phi\,d\gamma\ge0\}$, $\phi\ge0$, and $\{g:\int(\sum_ag_a-1)\phi\,d\gamma=0\}$), hence weak-$*$ compact by Banach--Alaoglu~\cite[Thm.~3.15]{Rudin91}. The entries of $zz^\dagger$ lie in $L^1(\gamma)$, so the moment map $\mathcal{M}(g)=\big(\int g_a\,zz^\dagger d\gamma\big)_a$ is weak-$*$ continuous into a finite-dimensional space, and $\mathcal{M}(\cS_n)$ is compact, in particular closed. Because $Z^h\sim\gamma$ exactly, $g^h_a(z)=\Pr(A^h=a\mid Z^h=z)$ lies in $\cS_n$ and $\mathcal{M}(g^h)=(M_a(h))_a$. Hence $(M^\star_a)_a\in\mathcal{M}(\cS_n)$. If $g^\star\in\cS_n$ is a preimage, take $Z\sim\gamma$ and $A$ with $\Pr(A=a\mid Z)=g^\star_a(Z)$.
+\end{proof}
+
+Theorem~\ref{thm:gauss} and Proposition~\ref{prop:limit} (Appendices~\ref{app:D} and~\ref{app:E}), applied to the conjugate frame, supply the hypothesis of Proposition~\ref{prop:finiteclosure}. With Lemma~\ref{lem:reduction}, rank-one splitting, mixing, and \eqref{eq:lowmodel} for $\eta<0$, this gives:
+
+\begin{corollary}\label{cor:finite}
+For $-1/8\le\eta\le5/12$, $\rho_\eta$ is not steerable (with the Haar ensemble, in either direction) by any POVM with finitely many outcomes.
+\end{corollary}
+
+\subsection{General outcome spaces}
+
+Let $\cW=\{W\in M_3(\C):W\ge0,\ \tr W=3\}$, a compact convex subset of $M_3(\C)$ (operator norm $\|\cdot\|$), and for $0\le\eta\le5/12$ let
+\[
+s_\eta(W)=\tfrac{1-\eta}3\id+\tfrac\eta3W^T ,
+\]
+an affine map with $\tr s_\eta(W)=1$ and $\|s_\eta(W)-s_\eta(W')\|=\tfrac\eta3\|W-W'\|$.
+The finite statement we use is:
+
+\smallskip
+(F) \emph{For every finite POVM $\{E_i\}$ there are measurable $q_i\ge0$ on $S^5$ with $\sum_iq_i=1$ and $\int q_i\proj\lambda\,d\varsigma=\tfrac{1-\eta}9\tr(E_i)\id+\tfrac\eta3E_i^T$.}
+\smallskip
+
+\noindent(F) holds for $0\le\eta\le5/12$ by Corollary~\ref{cor:finite}.
+
+\begin{proposition}[general outcome spaces]\label{prop:general}
+Let $0\le\eta\le5/12$ and let $E$ be a POVM on a measurable space $(\Omega,\Sigma)$.
+(a) $E$ does not steer $\rho_\eta$: there is an LHS model with the Haar ensemble whose response is a weak Markov kernel.
+(b) If $(\Omega,\Sigma)$ is standard Borel, the response can be taken to be a Markov kernel. Standard Borel means a Polish space with its Borel sets, for example a Euclidean space, $\mathbb{C}P^2$ or a countable set.
+\end{proposition}
+Together with the explicit model~\eqref{eq:lowmodel} for $\eta<0$, this shows that every POVM on every outcome space fails to steer $\rho_\eta$ for $-1/8\le\eta\le5/12$.
+
+\begin{proof}
+\emph{Step 1 (density).} Let $\vartheta(B)=\tr E(B)/3$, a probability measure on $(\Omega,\Sigma)$. Every matrix entry of $E(B)$ is bounded in modulus by $\|E(B)\|\le3\vartheta(B)$, so by the Radon--Nikodym theorem $E(B)=\int_BW\,d\vartheta$ with a matrix-valued $W$ whose entries lie in $L^\infty(\vartheta)$. Testing against a countable dense set of vectors gives $W(\omega)\ge0$ a.e.; $\int_B\tr W\,d\vartheta=3\vartheta(B)$ for all $B$ gives $\tr W=3$ a.e. After a change on a null set, $W:\Omega\to\cW$ is measurable. Let $\varpi=W_*\vartheta$, a Borel probability measure on $\cW$ with $\int W\,\varpi(dW)=E(\Omega)=\id$. By \eqref{eq:assemblage}, $\sigma(B)=\int_Bs_\eta(W(\omega))\,\vartheta(d\omega)$.
+
+\emph{Step 2 (aim).} We construct a Borel probability measure $\Pi$ on $S^5\times\cW$ with marginals $\varsigma$ and $\varpi$ such that
+\begin{equation}\label{eq:star}
+\int f(W)\proj\lambda\,\Pi(d\lambda,dW)=\int f(W)\,s_\eta(W)\,\varpi(dW)\qquad\text{for every bounded Borel }f\text{ on }\cW .
+\end{equation}
+
+\emph{Step 3 (coarse-graining).} Fix $\delta>0$. Cover $\cW$ by finitely many balls of diameter $\le\delta$ and disjointify: $\cW=U_1\cup\dots\cup U_{N_\delta}$, Borel, $\diam U_i\le\delta$; drop cells with $\varpi(U_i)=0$. Put $E_i=\int_{U_i}W\,\varpi(dW)=\varpi(U_i)W_i$, where $W_i$ is the $\varpi$-average of $W$ over $U_i$. Then $\{E_i\}$ is a finite POVM, $W_i\in\cW$ ($\cW$ is closed and convex), and $\|W_i-W\|\le\delta$ for every $W\in U_i$ (the closed $\delta$-ball around $W$ is convex and contains $U_i$). By (F) there are $q_i$ with $\int q_i\proj\lambda\,d\varsigma=\varpi(U_i)s_\eta(W_i)$; taking traces, $\int q_i\,d\varsigma=\varpi(U_i)$. Define
+\[
+\Pi_\delta(d\lambda,dW)=\sum_iq_i(\lambda)\,\frac{\ind_{U_i}(W)}{\varpi(U_i)}\,\varsigma(d\lambda)\,\varpi(dW).
+\]
+Its $S^5$-marginal is $(\sum_iq_i)\varsigma=\varsigma$ and its $\cW$-marginal is $\sum_i(\int q_id\varsigma)\varpi(\cdot\,|\,U_i)=\varpi$, both exactly. For bounded Borel $f$,
+$\int f(W)\proj\lambda\,d\Pi_\delta=\sum_is_\eta(W_i)\int_{U_i}f\,d\varpi$, hence
+\[
+\Big\|\int f(W)\proj\lambda\,d\Pi_\delta-\int f\,s_\eta\,d\varpi\Big\|\le\frac{\eta\delta}{3}\sup|f| .
+\]
+
+\emph{Step 4 (limit).} $S^5\times\cW$ is compact metric, so the Borel probability measures on it are weakly sequentially compact~\cite[Sec.~5]{Billingsley99}. Take $\delta_m\to0$ and a weakly convergent subsequence $\Pi_{\delta_m}\to\Pi$. Marginals pass to the limit, so $\Pi$ has marginals $\varsigma$ and $\varpi$. For continuous $f$ the integrand $f(W)\bra x\lambda\rangle\langle\lambda\ket{x'}$ is continuous on $S^5\times\cW$, so \eqref{eq:star} holds for continuous $f$ by Step~3. For fixed $x,x'\in\C^3$ both sides of \eqref{eq:star} are integrals of $f$ against finite complex Borel measures on $\cW$; measures that agree on $C(\cW)$ are equal (uniqueness in the Riesz representation theorem~\cite[Thm.~6.19]{RudinRCA87}). Hence \eqref{eq:star} holds for all bounded Borel $f$.
+
+\emph{Step 5 (weak kernel; part (a)).} For $B\in\Sigma$ let $\Xi_B:\cW\to[0,1]$ be Borel with $\Xi_B(W(\cdot))=\E_\vartheta[\ind_B\mid W]$ (Doob--Dynkin); it is unique $\varpi$-a.e. The measure $O\mapsto\int_{O\times\cW}\Xi_B(W)\,\Pi(d\lambda,dW)$ on $S^5$ is bounded by $\varsigma(O)$ and does not depend on the version of $\Xi_B$ (the $\cW$-marginal of $\Pi$ is $\varpi$). Let $q(B|\cdot)\in L^\infty(\varsigma)$, $0\le q\le1$, be its density. Then $q(\Omega|\cdot)=1$, and for disjoint $B_n$ we have $\Xi_{\cup B_n}=\sum_n\Xi_{B_n}$ $\varpi$-a.e., so $q$ is countably additive a.e.\ (monotone convergence): $q$ is a weak Markov kernel. Finally, by \eqref{eq:star} with $f=\Xi_B$ and the defining property of conditional expectation ($s_\eta(W)$ is $W$-measurable),
+\begin{align*}
+\int q(B|\lambda)\proj\lambda\,\varsigma(d\lambda)&=\int\Xi_B(W)\proj\lambda\,d\Pi=\int\Xi_B\,s_\eta\,d\varpi\\
+&=\int_\Omega\E_\vartheta[\ind_B|W]\,s_\eta(W)\,d\vartheta=\int_Bs_\eta(W)\,d\vartheta=\sigma(B).
+\end{align*}
+
+\emph{Step 6 (genuine kernel; part (b)).} If $(\Omega,\Sigma)$ is standard Borel, there is a regular conditional probability $\Xi(B|W)$, a Markov kernel from $\cW$ to $\Omega$ with $\int_U\Xi(B|W)\varpi(dW)=\vartheta(B\cap W^{-1}(U))$, so we may take $\Xi_B=\Xi(B|\cdot)$. Since $S^5$ and $\cW$ are Polish, $\Pi$ disintegrates as $\Pi(d\lambda,dW)=\varsigma(d\lambda)\Pi_\lambda(dW)$ with a Markov kernel $\lambda\mapsto\Pi_\lambda$~\cite[Thm.~6.3]{Kallenberg02}. Then $q(B|\lambda)=\int\Xi(B|W)\,\Pi_\lambda(dW)$ is a Markov kernel and a version of the $q$ of Step~5, so it satisfies \eqref{eq:lhs}.
+\end{proof}
+
+\begin{remark}
+(i) For a finite POVM none of Steps 1--6 is needed. (ii) If $(\Omega,\Sigma)$ is not standard Borel, part (b) can fail for reasons unrelated to quantum theory (regular conditional probabilities need not exist); part (a) is then the statement. (iii) Steps 1--6 use only that $s_\eta$ is affine and continuous; no property of the construction enters.
+\end{remark}
+
+% ===================================================================
+\section{Pair identities}\label{app:B}
+
+This appendix proves the pair identities of Lemma~\ref{lem:pairsmain}. They follow from part~(ii) below, which writes $(1-c_{jk})\Pp_{jk}$ in terms of $P_j$ and $P_k$, together with the tight-frame condition~\eqref{eq:tight}.
+
+This appendix proves the pair identities of Lemma~\ref{lem:pairsmain}, which are items (iv)--(vi) of Lemma~\ref{lem:pairs}, and the positivity of $D$ used in Section~\ref{sec:require}.
+
+\begin{lemma}\label{lem:pairs}
+For a finite tight frame, with $\cP$, $\pi_{jk}$ and $\Pp_{jk}$ as in Table~\ref{tab:notation}:
+\begin{enumerate}
+\item[(i)] $(P_j-P_k)^2=(1-c_{jk})Q_{jk}$, so $Q_{jk}=(P_j+P_k-P_jP_k-P_kP_j)/(1-c_{jk})$ for $c_{jk}<1$.
+\item[(ii)] $C_{jk}:=(1-c_{jk})\Pp_{jk}=(1-c_{jk})\id-P_j-P_k+P_jP_k+P_kP_j$. The right side is defined for all $j,k$ and vanishes when $c_{jk}=1$ (in particular for $j=k$).
+\item[(iii)] $\sum_kp_k(1-c_{jk})=\tfrac23$ and $\sum_kp_kC_{jk}=\tfrac13(\id-P_j)$ (sum over all $k$).
+\item[(iv)] $\sum_{\{j,k\}\in\cP}\pi_{jk}=1$ and $\sum_{\{j,k\}\in\cP}\pi_{jk}\Pp_{jk}=\id/3$.
+\item[(v)] For every $M\in M_3(\C)$, with $X_j(M)=\tr(P_jM)$:
+$\displaystyle\sum_{\{j,k\}\in\cP}\pi_{jk}\big(X_j(M)+X_k(M)\big)\Pp_{jk}=\tfrac{\tr M}{3}\id-D(M)$.
+\item[(vi)] $\sum_{\{j,k\}\in\cP}\pi_{jk}v_{jk}(z)=\nu_0+\tfrac{2\nu_1}3r=\tfrac14+\tfrac r4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) On $V_{jk}$ the operator $P_j-P_k$ is Hermitian with trace $0$ and $\tr(P_j-P_k)^2=2-2c_{jk}$, so its eigenvalues are $\pm\sqrt{1-c_{jk}}$; it vanishes on $V_{jk}^\perp$. Hence $(P_j-P_k)^2=(1-c_{jk})Q_{jk}$, and expanding the square gives the formula for $Q_{jk}$.
+(ii) Multiply $\Pp_{jk}=\id-Q_{jk}$ by $1-c_{jk}$ and use (i). If $c_{jk}=1$ then $P_j=P_k$ and the right side is $-2P_j+2P_j^2=0$.
+(iii) $\sum_kp_kc_{jk}=\bra{\varphi_j}\sum_kp_kP_k\ket{\varphi_j}=\tfrac13$, and $\sum_kp_k=1$. Next $\sum_kp_kP_k=\id/3$ and $\sum_kp_k(P_jP_k+P_kP_j)=\tfrac23P_j$, so $\sum_kp_kC_{jk}=\tfrac23\id-P_j-\tfrac13\id+\tfrac23P_j=\tfrac13(\id-P_j)$.
+(iv) $\pi_{jk}\Pp_{jk}=3p_jp_kC_{jk}$ and $C_{jk}=0$ off $\cP$, so $\sum_{\cP}\pi_{jk}\Pp_{jk}=\tfrac32\sum_{j,k}p_jp_kC_{jk}=\tfrac12\sum_jp_j(\id-P_j)=\tfrac13\id$. Taking the trace gives $\sum\pi_{jk}=1$.
+(v) By symmetry of $C_{jk}$ in $j,k$,
+$\sum_{\cP}\pi_{jk}(X_j+X_k)\Pp_{jk}=\tfrac32\sum_{j,k}p_jp_k(X_j+X_k)C_{jk}=3\sum_jp_jX_j\sum_kp_kC_{jk}=\sum_jp_jX_j(\id-P_j)$.
+Now $\sum_jp_jX_j(M)=\tr M/3$ by \eqref{eq:tight}, and $P_jMP_j=X_j(M)P_j$, so $\sum_jp_jX_jP_j=D(M)$.
+(vi) Take the trace of (v) with $M=zz^\dagger$, or directly: $\sum_{\cP}\pi_{jk}(X_j+X_k)=3\sum_jp_jX_j\sum_kp_k(1-c_{jk})=2\sum_jp_jX_j=\tfrac23r$, and $\sum\pi_{jk}=1$.
+\end{proof}
+
+\paragraph{Properties of $D$.} $D$ is completely positive; $D(\id)=\id/3$; $\tr D(M)=\tr M/3$; $F_a=D(P_a)=\sum_jp_jc_{aj}P_j$, $\tr F_a=1/3$, $\sum_ap_aF_a=D(\id/3)=\id/9$. With the Hilbert--Schmidt inner product $\langle M,N\rangle=\tr(M^\dagger N)$,
+\begin{equation}\label{eq:Dpsd}
+\langle M,D(M)\rangle=\sum_jp_j\tr(M^\dagger P_jMP_j)=\sum_jp_j|\bra{\varphi_j}M\ket{\varphi_j}|^2\ge0 ,
+\end{equation}
+and $D$ is self-adjoint for this inner product; so $D$ is positive semidefinite.
+
+\paragraph{Degenerate cases.} Parallel or repeated vectors ($c_{jk}=1$) are not in $\cP$; they still enter the sums in (iii) with $C_{jk}=0$, so all identities hold for frames with repeated vectors. Coplanar triples give several pairs with the same normal; each pair keeps its own weight, strength and births, and every sum above is over pairs, not over normals. In $d=3$ the normal can be written $u_{jk}\propto\overline{\varphi_j\times\varphi_k}$.
+
+% ===================================================================
+\section{Birth moments}\label{app:C}
+
+This appendix computes the labelled second moments of the birth law, Eq.~\eqref{eq:Samain}. We first treat one pair (Lemma~\ref{lem:plane}) and then sum over pairs (Proposition~\ref{prop:birth}).
+Fix $\{j,k\}\in\cP$ and write $c=c_{jk}$ and $Q=Q_{jk}$.
+
+\paragraph{Plane coordinates.} By Lemma~\ref{lem:pairs}(i), $P_j-P_k$ restricted to $V_{jk}$ has eigenvalues $\pm\sqrt{1-c}$; let $e_\pm$ be unit eigenvectors. In the basis $(e_+,e_-)$ of $V_{jk}$, with Pauli matrices $\sigma_x,\sigma_y,\sigma_z$, the Bloch vectors $n_j,n_k$ of $P_j,P_k$ satisfy $n_j\cdot n_k=2c-1$, so $|n_j-n_k|=2\sqrt{1-c}$ and $|n_j+n_k|=2\sqrt c$ with $n_j-n_k\perp n_j+n_k$. Choosing the relative phase of $e_\pm$ so that $n_j+n_k$ points along $x$,
+\begin{equation}\label{eq:planeP}
+P_j=\tfrac12\big(Q+\sqrt c\,\sigma_x+\sqrt{1-c}\,\sigma_z\big),\qquad P_k=\tfrac12\big(Q+\sqrt c\,\sigma_x-\sqrt{1-c}\,\sigma_z\big),
+\end{equation}
+so $P_j-P_k=\sqrt{1-c}\,\sigma_z$ and $P_j+P_k-Q=\sqrt c\,\sigma_x$.
+Write $y=y_+e_++y_-e_-$, $X_\pm=|y_\pm|^2$, and $yy^\dagger=\tfrac12(r_yQ+m\cdot\sigma)$ with $r_y=|y|^2=X_++X_-$, $m_i=\bra y\sigma_i\ket y$, so $m_z=X_+-X_-$, $m_x=2\,\mathrm{Re}(\bar y_+y_-)$, $|m|=r_y$. Then
+\begin{equation}\label{eq:XdiffXsum}
+X_j(y)-X_k(y)=\sqrt{1-c}\,(X_+-X_-),\qquad X_j(y)+X_k(y)=r_y+\sqrt c\,m_x .
+\end{equation}
+In particular \emph{the label rule ``larger of $X_j,X_k$'' is the rule ``larger of $X_+,X_-$''}. Under the standard Gaussian of $V_{jk}$, $X_+,X_-$ are i.i.d.\ $\Exp$ and the phases of $y_\pm$ are i.i.d.\ uniform and independent of $(X_+,X_-)$.
+
+\paragraph{Order statistics.} For $X_+,X_-$ i.i.d.\ $\Exp$, $\min(X_+,X_-)\sim\mathrm{Exp}(2)$, and the gap $|X_+-X_-|=\max-\min$ is $\Exp$-distributed and independent of the minimum. So $\E\min=\tfrac12$, $\E\max=\tfrac32$, $\E|X_+-X_-|=1$, and
+\[
+\E\big[r_y\,|X_+-X_-|\big]=\E\big[(2\min+|X_+-X_-|)\,|X_+-X_-|\big]=2\cdot\tfrac12\cdot1+2=3 .
+\]
+Also $\E r_y=2$, $\E r_y^2=6$ ($r_y\sim$ Gamma$(2)$), and $\E m_x^2=4\E[X_+X_-]\E[\cos^2]=2$.
+
+\paragraph{Reweighting by $v$.} The birth density on $V_{jk}$ relative to its Gaussian is $v=\nu_0+\nu_1(r_y+\sqrt c\,m_x)$ by \eqref{eq:XdiffXsum}; its mean is $\nu_0+2\nu_1=1$, so the births have total mass $\sum_{\cP}\pi_{jk}=1$. The weight of label $j$ is $\ell_j=\tfrac12(1+\alpha\sgn(X_+-X_-))$, $\alpha=\alpha_{jk}$. Three symmetries kill most terms. (S1) The swap $X_+\leftrightarrow X_-$ flips $\sgn(X_+-X_-)$ and $m_z$, and fixes $r_y$ and $m_x^2$. (S2) Shifting the relative phase of $y_\pm$ by $\pi$ preserves the law, fixes $r_y,X_+,X_-$ and flips the signs of $m_x,m_y$. (S3) Averaging over the relative phase gives $\E[m_xm_y]=0$. Hence:
+\begin{itemize}
+\item mass: $\E[v\,\ell_j]=\tfrac12\E v+\tfrac\alpha2\E[v\sgn(X_+-X_-)]=\tfrac12$, since $\E[(\nu_0+\nu_1r_y)\sgn]=0$ by (S1) and $\E[m_x\sgn]=0$ by (S2);
+\item $\E[v\,r_y]=2\nu_0+6\nu_1$, $\E[vm]=\nu_1\sqrt c\,\E[m_x^2]\,\hat x=2\nu_1\sqrt c\,\hat x$;
+\item $\E[v\sgn(X_+-X_-)r_y]=0$ (S1, S2); $\E[v\sgn(X_+-X_-)m_x]=\E[v\sgn(X_+-X_-)m_y]=0$ (S1, S2);
+\item $\E[v\sgn(X_+-X_-)m_z]=\E[(\nu_0+\nu_1r_y)|X_+-X_-|]=\nu_0+3\nu_1$ (the $m_x$ term vanishes by S2).
+\end{itemize}
+
+\begin{lemma}[one plane]\label{lem:plane}
+Let $S_{j|jk}:=\E[v\,\ell_j\,yy^\dagger]$ be the second moment contributed by pair $\{j,k\}$ on the event $\{A=j\}$, per unit weight $\pi_{jk}$. Then
+\begin{equation}\label{eq:Nplane}
+S_{j|jk}=(\nu_0+3\nu_1)\Big[\frac Q2+\frac{\alpha}4\sigma_z\Big]+\frac{\nu_1\sqrt c}{2}\sigma_x
+=(\nu_0+3\nu_1)\Big[\frac Q2+\alpha\,\frac{P_j-P_k}{4\sqrt{1-c}}\Big]+\frac{\nu_1}2\big(P_j+P_k-Q\big),
+\end{equation}
+and the label-$j$ mass from this plane is $\tfrac12$ for every $\alpha$. Here $\nu_0+3\nu_1=11/8$.
+\end{lemma}
+
+\begin{proof}
+$S_{j|jk}=\tfrac14\E[v(r_yQ+m\cdot\sigma)]+\tfrac\alpha4\E[v\sgn(X_+-X_-)(r_yQ+m\cdot\sigma)]$. Insert the list above:
+the first term is $\tfrac14[(2\nu_0+6\nu_1)Q+2\nu_1\sqrt c\,\sigma_x]$ and the second is $\tfrac\alpha4(\nu_0+3\nu_1)\sigma_z$. Convert with \eqref{eq:planeP}.
+\end{proof}
+
+\paragraph{Label masses.} Label $a$ receives mass $\tfrac12$ from each pair containing it, so $\Pr(A=a)=\tfrac12\sum_k\pi_{ak}=\tfrac32p_a\sum_kp_k(1-c_{ak})=p_a$ by Lemma~\ref{lem:pairs}(iii).
+
+\begin{proposition}[birth moments]\label{prop:birth}
+Let $S_a=\lim_{h\to0}\birth_{h,a}(zz^\dagger)=\sum_{k:\{a,k\}\in\cP}\pi_{ak}S_{a|ak}$. With $\alpha_{jk}=\sqrt{1-c_{jk}}$,
+\begin{equation}\label{eq:Sa}
+S_a=p_a\Big(\frac{11}{32}\id+\frac{25}{16}P_a+\frac{15}{32}F_a\Big),\qquad F_a=\sum_jp_jc_{aj}P_j .
+\end{equation}
+At finite $h$, $S_a^h:=\birth_{h,a}(zz^\dagger)=S_a+\tfrac12p_a(1-\tau_h)(\id-P_a)$.
+\end{proposition}
+
+\begin{proof}
+Write $\bar v=\nu_0+3\nu_1$ ($=\E[v\,r_y]/2$), $\tilde Q_{ak}=(1-c_{ak})Q_{ak}=P_a+P_k-P_aP_k-P_kP_a$ and, for a bias $\alpha(c)$, $\Psi(c)=\alpha(c)\sqrt{1-c}$. By \eqref{eq:Nplane},
+\[
+S_a=3p_a\sum_kp_k\Big[\frac{\bar v}2\tilde Q_{ak}+\frac{\bar v}4\Psi(c_{ak})(P_a-P_k)+\frac{\nu_1}2\big((1-c_{ak})(P_a+P_k)-\tilde Q_{ak}\big)\Big],
+\]
+where the sum may run over all $k$ because every bracket vanishes when $c_{ak}=1$ (then $\tilde Q_{ak}=0$, $P_a=P_k$). Using \eqref{eq:tight} and Lemma~\ref{lem:pairs}(iii):
+$\sum_kp_k\tilde Q_{ak}=\tfrac13(\id+P_a)$; $\sum_kp_k(1-c_{ak})P_k=\tfrac13\id-F_a$; and, for $\Psi(c)=1-c$, $\sum_kp_k(1-c_{ak})(P_a-P_k)=\tfrac23P_a-\tfrac13\id+F_a$. So
+\[
+\frac{S_a}{p_a}=\frac{\bar v}2(\id+P_a)+\frac{3\bar v}4\Big(\frac23P_a-\frac13\id+F_a\Big)+\frac{3\nu_1}2\Big(\frac{P_a}3-F_a\Big)
+=\frac{\bar v}4\id+\Big(\bar v+\frac{\nu_1}2\Big)P_a+\Big(\frac{3\bar v}4-\frac{3\nu_1}2\Big)F_a ,
+\]
+which is \eqref{eq:Sa} for $\bar v=11/8$, $\nu_1=3/8$.
+At finite $h$ the normal component $w$ is independent of $y$ and of the label, and it has uniform phase. So the cross terms $y\bar w u^\dagger$ average to $0$, and the extra term is $\E[|w|^2]\Pp_{jk}$. Here $\E[|w|^2]=\E[\Xp\mid\Xp\le h]=1-h/(e^h-1)=1-\tau_h$ for $\Xp\sim\Exp$. Summing $\tfrac12\pi_{ak}(1-\tau_h)\Pp_{ak}$ over $k$ with Lemma~\ref{lem:pairs}(iii)--(iv) gives $\tfrac12p_a(1-\tau_h)(\id-P_a)$.
+\end{proof}
+
+\paragraph{Why $\alpha(c)=\sqrt{1-c}$.} Only the product $\Psi(c)=\alpha(c)\sqrt{1-c}$ enters. If $\Psi$ is affine, $\Psi(c)=\Psi_0-\Psi_1c$, the same computation gives
+\[
+\frac{S_a}{p_a}=\Big(\frac{\bar v}2-\frac{\bar v\Psi_0}4\Big)\id+\Big(\frac{\bar v}2+\frac{\nu_1}2+\frac{3\bar v\Psi_0}4-\frac{\bar v\Psi_1}4\Big)P_a+\Big(\frac{3\bar v\Psi_1}4-\frac{3\nu_1}2\Big)F_a .
+\]
+The births required by the stationarity equation (Appendix~\ref{app:E}, eq.~\eqref{eq:needed}) have coefficients $11/32$, $25/16$, $15/32$. Matching the $\id$ and $F_a$ coefficients gives $\Psi_0=\Psi_1=1$, and the $P_a$ coefficient then agrees automatically. So $\Psi(c)=1-c$, i.e.\ $\alpha(c)=\sqrt{1-c}$, which lies in $[0,1]$ for every $c\in[0,1)$ and equals $1$ (the hard argmax) for orthogonal pairs. If $\Psi$ is not affine in $c$, the sum $\sum_kp_k\Psi(c_{ak})(P_a-P_k)$ is in general not a combination of $\id$, $P_a$ and $F_a$; we have not studied such rules.
+
+% ===================================================================
+\section{Exact Gaussianity at fixed \texorpdfstring{$h$}{h}}\label{app:D}
+
+This appendix proves Theorem~\ref{thm:gauss-main}: for every $h>0$ the output $Z$ of the process has law $\gamma$. Throughout, $h>0$ is fixed.
+
+\paragraph{The generator.} For $C^1$ functions $f$ on $\C^3$ (real, or matrix-valued entrywise) let
+\begin{equation}\label{eq:Ah}
+\cA_hf(z)=-\tfrac18\,z\cdot\nabla f(z)+\sum_{\{j,k\}\in\cP}\Gamma_{jk}(z)\big(J_{jk}f(z)-f(z)\big),\qquad J_{jk}f(z)=\tfrac12\big(f(z^+_{jk})+f(z^-_{jk})\big).
+\end{equation}
+
+
+\subsection{Objects}
+
+\begin{itemize}
+\item \emph{Rates.} $\Gamma_{jk}(z)=\pi_{jk}v_{jk}(z)/(e^h-1)$ depends on $y_{jk}(z)$ only. The total rate is $\Gamma=\sum_{\cP}\Gamma_{jk}=(\tfrac14+\tfrac r4)/(e^h-1)$ by Lemma~\ref{lem:pairs}(vi).
+\item \emph{Flow.} $z_s=e^{-s/8}z$. The integrated rate along the flow is
+\begin{equation}\label{eq:Ups}
+\Upsilon_s(z)=\int_0^s\Gamma(z_t)\,dt=\frac{s/4+r\,(1-e^{-s/4})}{e^h-1},\qquad |\nabla_z\Upsilon_s(z)|\le\frac{2|z|}{e^h-1}\ \text{for all }s\ge0 .
+\end{equation}
+\item \emph{Kick maps and phase shift.} For $w=w_{jk}(z)\ne0$, $w+i\sqrt h\,\hat w=\hat w(|w|+i\sqrt h)$ and $|w|+i\sqrt h=\sqrt{|w|^2+h}\,e^{i\beta(|w|^2)}$ with
+\[
+\beta(\Xp)=\arctan\sqrt{h/\Xp}.
+\]
+So $z^\pm_{jk}$ keeps $y_{jk}$, sends $\Xp_{jk}\mapsto\Xp_{jk}+h$ and the phase $\theta=\arg w_{jk}\mapsto\theta\pm\beta(\Xp_{jk})$. In all cases (also $w=0$) $|z^\pm_{jk}|^2=|z|^2+h$.
+\item \emph{Operators on functions} (bounded measurable $\psi$, or nonnegative measurable):
+\[
+J_{jk}\psi=\tfrac12(\psi(z^+_{jk})+\psi(z^-_{jk})),\quad J\psi=\sum_{\cP}\frac{\Gamma_{jk}}{\Gamma}J_{jk}\psi,\quad \Lambda\psi=\Gamma\psi,
+\]
+\[
+G\psi(z)=\int_0^\infty e^{-s-\Upsilon_s(z)}\,\psi(z_s)\,ds,\qquad K\psi=\Lambda J G\psi=\sum_{\cP}\Gamma_{jk}J_{jk}(G\psi),\qquad R=G\sum_{n\ge0}K^n .
+\]
+Here $G$ is the occupation operator up to the first event (kick or killing), and $J$ is the kick kernel. The operator $\Lambda$ multiplies by the total rate, $K$ means ``kick, then run to the next event'', and $R$ is the total occupation operator. On a positive measure $\mu$ they act from the right: $(\mu G)(B)=\mu(G\ind_B)$, $(\mu K)(B)=\mu(K\ind_B)$, and so on.
+\item \emph{Test functions.} $\cC$ is the class of real $f\in C^1(\C^3)$ that are bounded with $|\nabla f(z)|\le C_f(1+|z|)$. (For a general bounded $C^1$ function $z\cdot\nabla f$ need not be $\gamma$-integrable, e.g.\ $f=\sin(e^{|z|^4})$.)
+\item \emph{Generator.} $\cA_h$ as in \eqref{eq:Ah}. Note $\Lambda(J\psi-\psi)=\sum_{\cP}\Gamma_{jk}(J_{jk}\psi-\psi)$.
+\end{itemize}
+
+\paragraph{The process.} Start at $z_0\sim\birth_h$. Let $T_n$ be the time of the $n$-th kick, with $T_0=0$. From the state at $T_n$, follow the flow. The next kick time $T_{n+1}$ has $\Pr(T_{n+1}-T_n>s\mid\cdot)=e^{-\Upsilon_s(z_{T_n})}$. At $T_{n+1}$ choose $\{j,k\}$ with probability $\Gamma_{jk}/\Gamma$, evaluated at the pre-kick state, choose a fair sign, and apply $z\mapsto z^\pm_{jk}$. Independently $\zeta\sim\Exp$, and $Z=z_\zeta$. This is a piecewise-deterministic Markov process~\cite{Davis93}; $N$ denotes the number of kicks before $\zeta$.
+
+\subsection{Lemmas}
+
+\begin{lemma}[no explosion]\label{lem:noexp}
+From every starting point, $T_n\to\infty$ almost surely. That is, only finitely many kicks occur in any bounded time interval.
+\end{lemma}
+
+\begin{proof}
+Each kick adds exactly $h$ to $r$, and the flow decreases $r$. So on $[T_n,T_{n+1})$ the total rate is at most $\bar\Gamma_n=(\tfrac14+\tfrac{r_0+nh}4)/(e^h-1)$. Realise the kick times by inversion with i.i.d.\ $\varepsilon_n\sim\Exp$: $T_{n+1}-T_n=\inf\{t:\Upsilon_t(z_{T_n})\ge\varepsilon_n\}\ge\varepsilon_n/\bar\Gamma_n$. Since $\bar\Gamma_n$ grows linearly in $n$, $\sum_n1/\bar\Gamma_n=\infty$, and $\E\exp(-\sum_n\varepsilon_n/\bar\Gamma_n)=\prod_n(1+1/\bar\Gamma_n)^{-1}=0$ (because $1/\bar\Gamma_n$ is bounded and $\sum_n\log(1+1/\bar\Gamma_n)=\infty$). Hence $\sum_n\varepsilon_n/\bar\Gamma_n=\infty$ a.s.
+\end{proof}
+
+\begin{lemma}[kick change of variables]\label{lem:jump}
+For every pair, each sign, and measurable $\psi\ge0$:
+$\displaystyle\int\Gamma_{jk}\,\psi(z^\pm_{jk})\,\gamma(dz)=e^h\int\Gamma_{jk}\,\psi\,\ind\{\Xp_{jk}>h\}\,d\gamma .$
+\end{lemma}
+
+\begin{proof}
+Under $\gamma$, the in-plane part $y_{jk}$, $\Xp_{jk}$ and $\theta=\arg w_{jk}$ are independent, $\Xp_{jk}\sim\Exp$, $\theta$ uniform (the set $w_{jk}=0$ is $\gamma$-null). In these coordinates $z^\pm_{jk}=(y,\Xp+h,\theta\pm\beta(\Xp))$. The rate $\Gamma_{jk}$ is a function of $y$ alone, so it passes through the change of variables; this is the one structural fact the identity uses. For fixed $(y,\Xp)$ the map $\theta\mapsto\theta\pm\beta(\Xp)$ is a rotation of the circle, so $\int \psi(y,\Xp+h,\theta\pm\beta(\Xp))\,d\theta/2\pi=\int \psi(y,\Xp+h,\theta)\,d\theta/2\pi$. Finally substitute $X'=\Xp+h$: $e^{-\Xp}d\Xp=e^he^{-X'}\ind\{X'>h\}dX'$.
+\end{proof}
+
+\begin{lemma}[flow]\label{lem:flow}
+For $f\in\cC$: $\int-\tfrac18z\cdot\nabla f\,d\gamma=\kappa\int f\,(1-\tfrac r3)\,d\gamma$, $\kappa=\tfrac34$.
+\end{lemma}
+
+\begin{proof}
+In $\R^6$ write $\gamma(x)=\pi^{-3}e^{-|x|^2}$ for the density of $\gamma$; then $\mathrm{div}(x\gamma(x))=(6-2|x|^2)\gamma(x)$. Integrate $x\cdot\nabla f\,\gamma(x)$ by parts on the ball of radius $L$. The boundary term is at most $\sup|f|\cdot L\,\pi^{-3}e^{-L^2}\cdot\pi^3L^5\to0$. The volume terms converge as $L\to\infty$ because $|x\cdot\nabla f|\le C_f|x|(1+|x|)$ and $f(6-2|x|^2)$ are $\gamma$-integrable. So $\int x\cdot\nabla f\,d\gamma=-\int f(6-2r)\,d\gamma$; multiply by $-\tfrac18$.
+\end{proof}
+
+\begin{proposition}[adjoint identity]\label{prop:adjoint}
+For $f\in\cC$, $\gamma(f-\cA_hf)=\birth_h(f)$, where $\birth_h$ has $\gamma$-density
+\[
+\frac{d\birth_h}{d\gamma}=\frac{1}{1-e^{-h}}\sum_{\cP}\pi_{jk}v_{jk}\,\ind\{\Xp_{jk}\le h\} ,
+\]
+a probability measure; it is the birth law of the construction.
+\end{proposition}
+
+\begin{proof}
+All terms are integrable ($f$ bounded, $\Gamma\in L^1(\gamma)$, $z\cdot\nabla f$ of quadratic growth). By Lemma~\ref{lem:jump}, $\gamma(\Gamma_{jk}J_{jk}f)=e^h\gamma(\Gamma_{jk}f\ind\{\Xp_{jk}>h\})=e^h\gamma(\Gamma_{jk}f)-e^h\gamma(\Gamma_{jk}f\ind\{\Xp_{jk}\le h\})$. With Lemma~\ref{lem:flow} and $(e^h-1)\Gamma=\nu_0+\tfrac{2\nu_1}3r$,
+\[
+\gamma(f-\cA_hf)=\gamma\Big(f\Big[1-\kappa+\kappa\tfrac r3-\nu_0-\tfrac{2\nu_1}3r\Big]\Big)+\frac{e^h}{e^h-1}\,\gamma\Big(f\sum_{\cP}\pi_{jk}v_{jk}\ind\{\Xp_{jk}\le h\}\Big).
+\]
+The bracket is $(1-\kappa-\nu_0)+(\kappa-2\nu_1)\tfrac r3=0$ identically, and $e^h/(e^h-1)=1/(1-e^{-h})$. Under $\gamma$, $y_{jk}$ and $w_{jk}$ are independent, so the density factorises as: pair $\{j,k\}$ with weight $\pi_{jk}$; $y$ with density $v_{jk}(y)$ against the plane Gaussian; $\Xp_{jk}$ with density $e^{-X}\ind\{X\le h\}/(1-e^{-h})$; uniform phase. This is the birth recipe; its mass is $\sum\pi_{jk}(\nu_0+2\nu_1)=1$.
+\end{proof}
+
+The normalisation $1/(e^h-1)$ in $\Gamma_{jk}$ is what makes the bracket vanish together with the boundary term; with $1/h$ in its place an interior source remains.
+
+\begin{lemma}[first-event operator]\label{lem:G}
+For bounded measurable $\psi$, $|G\psi|\le\sup|\psi|$. If $\psi\in C^1_c$, then $G\psi\in\cC$ and
+\begin{equation}\label{eq:Geq}
+(1+\Gamma)\,G\psi+\tfrac18z\cdot\nabla G\psi=\psi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bound is immediate from $\int_0^\infty e^{-s}ds=1$. By \eqref{eq:Ups} we may differentiate under the integral:
+$|\nabla G\psi(z)|\le\frac{2|z|}{e^h-1}\sup|\psi|+\sup|\nabla\psi|$, and $\nabla G\psi$ is continuous by dominated convergence; so $G\psi\in\cC$. For \eqref{eq:Geq}: by the flow property $\Upsilon_s(z_t)=\Upsilon_{s+t}(z)-\Upsilon_t(z)$,
+$G\psi(z_t)=e^{t+\Upsilon_t(z)}\int_t^\infty e^{-s-\Upsilon_s(z)}\psi(z_s)\,ds$. Differentiating at $t=0$ gives $(1+\Gamma(z))G\psi(z)-\psi(z)$; by the chain rule the same derivative equals $-\tfrac18z\cdot\nabla G\psi(z)$.
+\end{proof}
+
+\begin{proposition}[one-step identity]\label{prop:onestep}
+As finite positive Borel measures on $\C^3$, $\gamma=\birth_hG+\gamma K$.
+\end{proposition}
+
+\begin{proof}
+Let $\psi\in C^1_c$ and $f=G\psi\in\cC$. By \eqref{eq:Geq}, $f-\cA_hf=f+\tfrac18z\cdot\nabla f+\Gamma f-\Lambda Jf=\psi-K\psi$. Proposition~\ref{prop:adjoint} gives $\gamma(\psi)-\gamma(K\psi)=\birth_h(G\psi)$. Both $\birth_hG$ (mass $\le1$) and $\gamma K$ (mass $\le\gamma(\Gamma)<\infty$, since $|JG\psi|\le\sup|\psi|$) are finite positive measures, and finite Borel measures on $\R^6$ that agree on $C^1_c$ are equal.
+\end{proof}
+
+\begin{lemma}[first-kick decomposition]\label{lem:firstjump}
+For every starting law $\mu$ and Borel set $B$, $\Pr_\mu(N=n,\ Z\in B)=\mu\,(G\Lambda J)^nG\,(B)=\mu\,G K^n(B)$.
+\end{lemma}
+
+\begin{proof}
+For a start point $z$: $\zeta$ is independent with density $e^{-s}$ and $\Pr_z(T_1>s)=e^{-\Upsilon_s(z)}$, so $\Pr_z(\zeta<T_1,\ Z\in B)=\int_0^\infty e^{-s}e^{-\Upsilon_s(z)}\ind_B(z_s)\,ds=G\ind_B(z)$. Likewise, for $\psi\ge0$, $\E_z[\psi(z_{T_1});\,T_1<\zeta]=\int_0^\infty e^{-s}\Gamma(z_s)e^{-\Upsilon_s(z)}J\psi(z_s)\,ds=G\Lambda J\psi(z)$. So the law of the post-kick state on $\{T_1<\zeta\}$ is $\delta_zG\Lambda J$. Given $\{T_1<\zeta\}$, $\zeta-T_1$ is again $\Exp$ and independent of the past; the strong Markov property at $T_1$ and induction give the claim. The identity $(G\Lambda J)^nG=GK^n$ is a regrouping.
+\end{proof}
+
+\subsection{Exact Gaussianity}
+
+\begin{theorem}\label{thm:gauss}
+For every finite tight frame of $\C^3$ and every $h>0$, the output $Z$ of the process has law $\gamma$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:onestep}, $\gamma K\le\gamma$, so $K$ may be applied again: for every $n_0$,
+\[
+\gamma=\birth_hG\sum_{n<n_0}K^n+\gamma K^{n_0}\ \ge\ \birth_hG\sum_{n<n_0}K^n .
+\] As $n_0\to\infty$ the right side increases to $\Pr(N<\infty,\ Z\in\cdot)$, by Lemma~\ref{lem:firstjump}. By Lemma~\ref{lem:noexp} this is the law of $Z$, a probability measure. A probability measure dominated by the probability measure $\gamma$ equals it.
+\end{proof}
+
+\begin{corollary}[the set $w_{jk}=0$ is never used]\label{cor:null}
+Let $\mu^{(n)}=\birth_h(G\Lambda J)^n$ be the (sub-probability) law of the state just after the $n$-th kick. Then $\mu^{(n)}(\cZ_{jk})=0$ for all $n$ and all pairs, where $\cZ_{jk}=\{w_{jk}=0\}$. Hence almost surely no kick is taken from a point where $\hat w_{jk}$ is undefined, and the law of $(A,Z)$ does not depend on the convention $\hat0=1$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:gauss} holds for any fixed measurable convention (its proof uses only Lemma~\ref{lem:jump}, in which $\cZ_{jk}$ is $\gamma$-null). It gives $\mu^{(n)}G\le\sum_{n'\ge0}\mu^{(n')}G=\gamma$. $\cZ_{jk}$ is invariant under the flow, so $G\ind_{\cZ_{jk}}=\ind_{\cZ_{jk}}G1$ and $\mu^{(n)}G(\cZ_{jk})=\int_{\cZ_{jk}}G1\,d\mu^{(n)}$. Since $G1>0$ everywhere and $\gamma(\cZ_{jk})=0$, $\mu^{(n)}(\cZ_{jk})=0$. Pre-kick states lie on flow lines from post-kick states, so they avoid $\cZ_{jk}$ a.s.; by induction on $n$ the law of the first $n$ kicks does not depend on the convention.
+\end{proof}
+
+\subsection{Labels and unbounded test functions}
+
+The stationarity equation of Appendix~\ref{app:E} applies the identity to $f=zz^\dagger$, which is unbounded, under the labelled laws. This needs a separate argument.
+
+\begin{proposition}[labelled identity for polynomial growth]\label{prop:labelled}
+Let $\birth_{h,a}$ be the label-$a$ part of the birth law and $\gamma_a=\birth_{h,a}R$. Then $\gamma_a(B)=\Pr(Z\in B,A=a)$, $\gamma_a\ge0$, $\sum_a\gamma_a=\gamma$, and for every $C^1$ function $f$ such that $f$ and $\nabla f$ have polynomial growth,
+\[
+\gamma_a\big(f-\cA_hf\big)=\birth_{h,a}(f).
+\]
+In particular, with $J_{jk}(zz^\dagger)=zz^\dagger+h\Pp_{jk}$ this gives the labelled moment identities used in Appendix~\ref{app:E}.
+\end{proposition}
+
+\begin{proof}
+\emph{Labels.} The label is a function of the birth pair, the birth point and an independent coin, and the dynamics after birth depend only on the state and fresh randomness. So Lemma~\ref{lem:firstjump} holds label by label: $\Pr(N=n,Z\in B,A=a)=\birth_{h,a}GK^n(B)$. Summing over $n$ gives $\gamma_a(B)=\Pr(Z\in B,A=a)$ (Lemma~\ref{lem:noexp}) and $\sum_a\gamma_a=\gamma$ (Theorem~\ref{thm:gauss}).
+
+\emph{Inverting $G$ on $f$.} For $f$ as stated, $\tfrac{d}{ds}\big[e^{-s-\Upsilon_s(z)}f(z_s)\big]=-e^{-s-\Upsilon_s(z)}\big[(1+\Gamma)f+\tfrac18z\cdot\nabla f\big](z_s)$. Integrate over $[0,S]$ and let $S\to\infty$; the boundary term vanishes because $|z_s|\le|z|$ keeps $f(z_s)$ bounded. So $G[(1+\Gamma)f+\tfrac18z\cdot\nabla f]=f$, with absolutely convergent integrals. Since $|z^\pm_{jk}|^2=|z|^2+h$, $\Gamma J|f|$ is bounded along each flow line, so $G(\Lambda J f)$ is finite and
+\[
+G(f-\cA_hf)=f-G\Lambda Jf .
+\]
+
+\emph{Telescoping.} Let $\mu^{(n)}_a=\birth_{h,a}(G\Lambda J)^n$. Integrating the last display against $\mu^{(n)}_a$ gives
+\[
+\mu^{(n)}_aG(f-\cA_hf)=\mu^{(n)}_a(f)-\mu^{(n+1)}_a(f),
+\]
+provided all terms are finite. They are: $\mu^{(0)}_a(|f|)<\infty$ because
+$d\birth_h/d\gamma\le(\tfrac14+\tfrac r4)/(1-e^{-h})$; and $\mu^{(n+1)}_a(|f|)=\mu^{(n)}_aG(\Lambda J|f|)$ with $\sum_n\mu^{(n)}_aG\le\gamma$, so $\sum_n\mu^{(n+1)}_a(|f|)\le\gamma(\Lambda J|f|)<\infty$ ($\Gamma$ grows linearly in $r$, $J|f|$ polynomially, and $\gamma$ has all moments). Hence $\mu^{(n_0)}_a(f)\to0$ as $n_0\to\infty$, and
+\[
+\sum_{n<n_0}\mu^{(n)}_aG(f-\cA_hf)=\birth_{h,a}(f)-\mu^{(n_0)}_a(f)\ \longrightarrow\ \birth_{h,a}(f).
+\]
+The left side converges absolutely to $\gamma_a(f-\cA_hf)$, because $|f-\cA_hf|$ has polynomial growth and $\sum_n\mu^{(n)}_aG=\gamma_a\le\gamma$.
+\end{proof}
+
+The argument uses Fubini's theorem, one change of variables, one Gaussian integration by parts, differentiation under an integral, the strong Markov property of a piecewise-deterministic jump process, and divergence of a harmonic-type series. The generator is never used as an operator on a domain; only the pointwise expression $\cA_hf$ for specific functions is used. For the minimal-process and first-kick framework see~\cite{Norris97,Davis93}.
+
+% ===================================================================
+\section{Second-moment generator and the limit \texorpdfstring{$h\to0$}{h -> 0}}\label{app:E}
+
+This appendix derives the second-moment equation~\eqref{eq:statmain}, proves that it has exactly one solution, and bounds the distance of that solution from the target (Theorem~\ref{thm:moments}).
+
+\paragraph{The moment map.} Apply the generator~\eqref{eq:Ah} of Appendix~\ref{app:D} to $f(z)=zz^\dagger$.
+\emph{Flow:} along $\dot z=-z/8$, $\tfrac{d}{dt}zz^\dagger=-\tfrac14zz^\dagger$.
+\emph{Kicks:} with $|\hat w|=1$,
+$(z\pm i\sqrt h\,\hat wu)(z\pm i\sqrt h\,\hat wu)^\dagger=zz^\dagger\pm i\sqrt h\,(\hat w\,uz^\dagger-\bar{\hat w}\,zu^\dagger)+h\,uu^\dagger$, and the middle term cancels in the average over the sign. So $J_{jk}(zz^\dagger)=zz^\dagger+h\Pp_{jk}$ exactly, for every $z$ and every convention for $\hat 0$.
+Summing with Lemma~\ref{lem:pairs}(iv)--(v), $\sum_{\cP}\Gamma_{jk}h\Pp_{jk}=\tau_h\sum_{\cP}\pi_{jk}v_{jk}\Pp_{jk}=\tau_h\big[\nu_0\tfrac\id3+\nu_1\big(\tfrac{r}3\id-D(zz^\dagger)\big)\big]$. Hence $\cA_h(zz^\dagger)=\cL_h(zz^\dagger)$ with the affine map
+\begin{equation}\label{eq:Lh}
+\cL_h(M)=-\frac14M+\tau_h\Big[\Big(\nu_0+\nu_1\tr M\Big)\frac\id3-\nu_1D(M)\Big],\qquad \cL:=\cL_{h\to0}\ (\tau_h\to1).
+\end{equation}
+Its linear part is $\cL^{\mathrm{lin}}_h(M)=-\tfrac14M+\tau_h\nu_1(\tr(M)\id/3-D(M))$ and its constant term is $\tau_h\nu_0\id/3$. The kick rate $\Gamma_{jk}$ carries the factor $1/(e^h-1)$ while one kick moves $zz^\dagger$ by $h\Pp_{jk}$; their product is the factor $\tau_h$.
+
+\paragraph{The labelled stationarity equation.} Let $\gamma_a(\cdot)=\Pr(Z\in\cdot,A=a)$, so $M_a(h)=\gamma_a(zz^\dagger)$. By Proposition~\ref{prop:labelled} (Appendix~\ref{app:D}), for $f$ of polynomial growth,
+\begin{equation}\label{eq:labelled}
+\gamma_a\big(f-\cA_hf\big)=\birth_{h,a}(f).
+\end{equation}
+With $f=1$ ($\cA_h1=0$) this gives $\gamma_a(1)=\birth_{h,a}(1)=p_a$ (Appendix~\ref{app:C}). With $f=zz^\dagger$, since $\cL_h$ is affine, $\gamma_a(\cL_h(zz^\dagger))=\cL^{\mathrm{lin}}_h(M_a)+\gamma_a(1)\,\tau_h\nu_0\id/3$: the constant term is weighted by the label mass $p_a$. So
+\begin{equation}\label{eq:stat}
+\cT_h(M_a(h))=S_a^h+\tau_h\nu_0p_a\frac\id3,\qquad \cT_h(M):=M-\cL^{\mathrm{lin}}_h(M)=\frac54M+\tau_h\nu_1\Big(D(M)-\frac{\tr M}3\id\Big).
+\end{equation}
+Written out: $\tfrac54M_a+\tau_h\nu_1D(M_a)-\tau_h(\nu_0p_a+\nu_1\tr M_a)\id/3=S_a^h$.
+
+\begin{lemma}[unique solvability]\label{lem:invert}
+For every $\tau\in[0,1]$, $\cT(M)=\tfrac54M+\tau\nu_1(D(M)-\tr(M)\id/3)$ is self-adjoint for the Hilbert--Schmidt inner product, and $\cT\ge1$. In particular $\cT$ is invertible with $\|\cT^{-1}\|_{\mathrm{HS}\to\mathrm{HS}}\le1$, and \eqref{eq:stat} has exactly one solution.
+\end{lemma}
+
+\begin{proof}
+Decompose $M=M_0+\tfrac{\tr M}{3}\id$ with $\tr M_0=0$, an orthogonal decomposition. Since $\tr D(M_0)=\tr M_0/3=0$, $\cT(M_0)=\tfrac54M_0+\tau\nu_1D(M_0)$ is traceless; and $\cT(\id)=(\tfrac54+\tau\nu_1(\tfrac13-1))\id=(\tfrac54-\tfrac\tau4)\id$. So $\cT$ is block diagonal. On the identity block its eigenvalue is $\tfrac54-\tfrac\tau4\in[1,\tfrac54]$. On traceless matrices it is $\tfrac54+\tau\nu_1D$ restricted to an invariant subspace; $D$ is self-adjoint and $\ge0$ by \eqref{eq:Dpsd}, so this block is self-adjoint and $\ge\tfrac54$.
+\end{proof}
+
+\paragraph{Trace and sum checks.} The trace of \eqref{eq:stat} is $(\tfrac54-\tfrac{\tau_h}4)\tr M_a=\tr S_a^h+\tau_h\nu_0p_a$. From \eqref{eq:Sa}, $\tr S_a=\tfrac{11}4p_a$ (using $\tr F_a=\tfrac13$), so $\tr S_a^h=p_a(\tfrac{11}4+1-\tau_h)$ and $\tr M_a(h)=3p_a$ for every $h$. Summing \eqref{eq:stat} over $a$ and using $\sum_ap_aF_a=\id/9$ gives $\sum_aM_a(h)=\id$, as exact Gaussianity requires.
+
+\paragraph{The target solves the limit equation.} At $\tau=1$ the births needed to make $M^\star_a=p_a(\tfrac7{12}\id+\tfrac54P_a)$ a solution are
+\begin{equation}\label{eq:needed}
+\cT_1(M^\star_a)-\nu_0p_a\frac\id3=p_a\Big[\Big(\tfrac54\cdot\tfrac7{12}+\nu_1\tfrac7{12}\cdot\tfrac13-\tfrac{\nu_0+3\nu_1}{3}\Big)\id+\tfrac54\cdot\tfrac54P_a+\nu_1\tfrac54F_a\Big]
+=p_a\Big[\tfrac{11}{32}\id+\tfrac{25}{16}P_a+\tfrac{15}{32}F_a\Big],
+\end{equation}
+using $D(\id)=\id/3$, $D(P_a)=F_a$, $\tr M^\star_a=3p_a$, and $\tfrac{35}{48}+\tfrac7{96}-\tfrac{11}{24}=\tfrac{11}{32}$. This equals $S_a$ in \eqref{eq:Sa}, so $M^\star_a$ is the (unique) solution of the $h\to0$ equation.
+
+\begin{proposition}[finite $h$ and the limit]\label{prop:limit}
+For every $h>0$,
+\[
+M_a(h)-M_a^\star=(1-\tau_h)\,p_a\,\cT_h^{-1}(\Delta_a),\qquad \Delta_a=\tfrac{11}{96}\id-\tfrac12P_a+\tfrac{15}{32}F_a ,
+\]
+and hence $\|M_a(h)-M_a^\star\|_{\mathrm{HS}}\le(1-\tau_h)p_a\le\tfrac h2p_a$ for every finite tight frame.
+\end{proposition}
+
+\begin{proof}
+Subtract \eqref{eq:needed} (i.e.\ $\cT_1(M^\star_a)=S_a+\nu_0p_a\id/3$) from \eqref{eq:stat}:
+$\cT_h(M_a(h)-M^\star_a)=S^h_a-S_a+(\tau_h-1)\nu_0p_a\id/3-(\cT_h-\cT_1)(M^\star_a)$, and
+$(\cT_h-\cT_1)(M^\star_a)=(\tau_h-1)\nu_1\big(D(M^\star_a)-p_a\id\big)=(\tau_h-1)\nu_1p_a\big(\tfrac54F_a-\tfrac{29}{36}\id\big)$.
+With Proposition~\ref{prop:birth} the right side is $(1-\tau_h)p_a\big[\tfrac12(\id-P_a)-\tfrac{\nu_0}3\id-\tfrac{29\nu_1}{36}\id+\tfrac{5\nu_1}4F_a\big]=(1-\tau_h)p_a\Delta_a$. By Lemma~\ref{lem:invert}, $\|\cT_h^{-1}\|\le1$, and $\|\Delta_a\|_{\mathrm{HS}}\le\tfrac{11\sqrt3}{96}+\tfrac12+\tfrac{15}{32}\tr F_a<1$ ($F_a\ge0$). Finally $1-\tau_h\le h/2$: with $g(h)=(1-\tfrac h2)(e^h-1)-h$ one has $g(0)=g'(0)=0$ and $g''(h)=-\tfrac h2e^h\le0$, so $g\le0$, which is $\tau_h\ge1-h/2$ for $h<2$; for $h\ge2$ it holds because $1-\tau_h<1\le h/2$.
+\end{proof}
+
+Note that $\sum_ap_a\Delta_a=0$ and $\tr\Delta_a=0$, consistent with $\sum_aM_a(h)=\id$ and $\tr M_a(h)=3p_a$. At finite $h$ the model is not of isotropic form; only the limit is used, through Proposition~\ref{prop:finiteclosure}.
+
+% ===================================================================
+\section{A sign constraint on the \texorpdfstring{$D$}{D} coefficient (not used in the proof)}\label{app:F}
+
+This appendix proves the sign constraint of Remark~\ref{rem:sign}. It applies to any process whose second moments close in the form~\eqref{eq:closed}. Nothing in Appendices~\ref{app:A}--\ref{app:E} depends on it.
+
+\begin{lemma}\label{lem:sign}
+Let $\cA$ be the generator of a Markov process on $\C^3$, possibly with killing, whose motion does not depend on the label. Assume that $\cA$ obeys the positive maximum principle on the quadratic functions $f_x(z)=|\langle x,z\rangle|^2$, $x\in\C^3$: if $f_x(z)=0$, then $(\cA f_x)(z)\ge0$. Assume also that for all $z\in\C^3$
+\[
+\cA(zz^\dagger)(z)=-b\,zz^\dagger+\xi\,|z|^2\id+\chi\,D(zz^\dagger)+Y_0
+\]
+with real constants $b,\xi,\chi$, a fixed Hermitian $Y_0$, and $D$ the pinching of a tight frame. Let $\Theta(z,x)=\bra xD(zz^\dagger)\ket x=\sum_jp_j|\langle x,\varphi_j\rangle|^2|\langle\varphi_j,z\rangle|^2$. Then:
+(a) $Y_0\ge0$;
+(b) $\xi+\chi\,\Theta(z,x)\ge0$ for every orthonormal pair $z,x$;
+(c) $0\le \Theta\le2/9$ on orthonormal pairs, and $\Theta>0$ for some orthonormal pair in every tight frame. Consequently $\xi=0$ implies $\chi\ge0$, and $\chi<0$ implies $\xi\ge|\chi|\max\Theta>0$.
+\end{lemma}
+
+\begin{proof}
+$f_x\ge0$ and $f_x(z)=0$ when $x\perp z$, so $(\cA f_x)(z)\ge0$ there (the gradient vanishes at a minimum, the Hessian is positive semidefinite, kicks can only raise $f_x$, killing multiplies $0$). Since $\cA f_x(z)=\bra x\cA(zz^\dagger)(z)\ket x$, this gives $\xi|z|^2|x|^2+\chi\,\bra xD(zz^\dagger)\ket x+\bra xY_0\ket x\ge0$ for $x\perp z$. Take $z=0$ for (a). Replace $z$ by $Lz$, divide by $L^2$ and let $L\to\infty$ for (b); this removes $Y_0$. For (c): $\Theta=\sum_jp_jX_j(x)X_j(z)$ with $X_j(x)=|\langle\varphi_j,x\rangle|^2$. For orthonormal $x,z$ we have $X_j(x)+X_j(z)\le1$ (Bessel) and $\sum_jp_jX_j(x)=1/3$ by \eqref{eq:tight}, so $\Theta\le\sum_jp_jX_j(x)(1-X_j(x))\le\tfrac13-(\sum_jp_jX_j(x))^2=\tfrac29$ (Cauchy--Schwarz); a $z$ with all $\langle\varphi_j,z\rangle\ne0$ and any $x\perp z$ with some $\langle x,\varphi_j\rangle\ne0$ gives $\Theta>0$.
+\end{proof}
+
+\paragraph{The construction of this paper.} Here $\cA=\cA_h$, $b=\tfrac14$, $\xi=\tau_h\nu_1/3$, $\chi=-\tau_h\nu_1$, $Y_0=\tau_h\nu_0\id/3$ by \eqref{eq:Lh}. Condition (b) reads $1-3\Theta\ge0$, which holds since $\Theta\le2/9$. The negative coefficient $\chi$ comes together with the term $\xi|z|^2\id$, which the kick strength supplies through $\sum_{\cP}\pi_{jk}v_{jk}=\tfrac14+\tfrac r4$.
+
+\paragraph{What the lemma does and does not say.} It is a statement about the coefficients when the bookkeeping closes in this form for all $z$. It does not mention kick directions, births, label rules or any bound on $\eta$. In the stationarity equation, a coefficient $\chi$ requires births with $F_a$-coefficient $-\tfrac54\chi p_a$ for the target to solve it; so a negative $\chi$ corresponds to births with a positive $F_a$-component, as in \eqref{eq:Sa}. In particular, bookkeeping of this form without a term proportional to $|z|^2\id$ ($\xi=0$) has $\chi\ge0$; a kick strength that depends on $|z|^2$ contributes to $\xi$.
+
+\paragraph{Example: kicks along frame vectors.} Kick along $\varphi_j$ itself, tangentially, at rate $p_jv_j/(e^h-1)$ with strength $v_j=\nu_0+\nu_1(r-X_j)$. This gives $\sum_jp_jv_jP_j=\nu_0\id/3+\nu_1(\tfrac r3\id-D(zz^\dagger))$ and total rate $(\tfrac14+\tfrac r4)/(e^h-1)$. So the second-moment map is the same $\cL_h$ as in \eqref{eq:Lh}, and $v_j$ does not depend on the kicked coordinate $\langle\varphi_j,z\rangle$. The argument of Appendix~\ref{app:D} then applies with births on the hyperplanes $\varphi_j^\perp$, and the output is again exactly Gaussian. On an orthonormal basis this process coincides with ours. On other frames the two processes differ in their birth laws. Take the tetrahedral four-outcome frame and the argmax label rule at birth. For this chain a hand computation, confirmed by Monte Carlo but not independently checked, gives $\eta=\tfrac{11}{96}+\tfrac{11\sqrt3}{64}\approx0.4123<5/12$. This value concerns one frame and one label rule, and it is not part of the proof. We have not shown that kicks along single directions cannot reach $5/12$ with other births or label rules.
+
+% ===================================================================
+\section{Numerical cross-checks (not part of the proof)}\label{app:G}
+
+The proof uses no numerical input. The following checks are consistency checks only.
+
+\begin{itemize}
+\item \emph{Exact arithmetic, this appendix set.} Every algebraic identity of Appendices~\ref{app:A}--\ref{app:F} was checked in exact rational or symbolic arithmetic (sympy). The frames were an orthonormal basis, the tetrahedral frame (four outcomes, $c_{jk}=1/9$) and a random Gaussian-rational tight frame with five outcomes and unequal weights. The checks cover Lemma~\ref{lem:pairs} with $\Pp_{jk}$ computed from a cross product; Lemma~\ref{lem:plane} by direct integration over $X_+,X_-$ and the relative phase, symbolically in $c$ and $\alpha$; Proposition~\ref{prop:birth}, also for a general affine $\Psi$; equations \eqref{eq:stat}--\eqref{eq:needed}; the exact error formula of Proposition~\ref{prop:limit} symbolically in $\tau$; Lemma~\ref{lem:invert} at $\tau\in\{0,\tfrac12,1\}$; \eqref{eq:Ups}; and the Gaussian moments used in \eqref{eq:lowmodel}. Script and log: \texttt{verify\_appendices.py}, \texttt{verify\_appendices.log}.
+\item \emph{Earlier exact and floating-point checks.} The pair identities, birth moments and moment equation held exactly on 17 frames. These were an orthonormal basis, the tetrahedral frame, the Hesse SIC, $P_e$ plus trine, split bases, a basis with a repeated vector, two glued bases and random Gaussian-rational frames with 4 to 20 outcomes. They held to $4\times10^{-15}$ in floating point on 22 further frames, including one with 150 outcomes, weights spread over 23 decades and near-parallel pairs with $1-c=10^{-12}$.
+\item \emph{Kick chain, simulated exactly in time.} $1.13\times10^8$ particles over nine frames and $h\in\{0.5,0.05,0.01\}$, plus $1.5\times10^7$ particles of a splitting scheme for the $h\to0$ process ($1.28\times10^8$ in total). Across these runs all 1287 labelled moment entries agree with the exact prediction, with largest deviation 2.8 standard errors. The prediction is Proposition~\ref{prop:limit} at finite $h$ and the target at $h\to0$. In addition, 479 Gaussianity histogram tests show no signal (smallest $p=0.0017$). At $h=0.5$ the finite-$h$ prediction differs from the $h\to0$ target by up to 58 standard errors and the simulation follows the prediction.
+\item \emph{Adjoint identity tested directly.} Monte Carlo estimates of $\gamma(f-\cA_hf)$ and $\birth_h(f)$ for a phase-sensitive bounded $f$ agree within 2.1 standard errors for $(n,h)=(5,0.5),(7,2),(4,0.1),(6,0.02)$. One earlier run showed 3.9 standard errors; repeated with fresh random streams it gave $|z|\le1.7$, and it is attributed to weak seeding.
+\item \emph{The $h\to0$ process, second code.} An independent splitting simulation of the limiting diffusion ($6\times10^7$ particles, six frames) gives $\eta=0.41667\pm0.00008$.
+\item \emph{Negative controls.} Changing $\nu_0$ from $0.25$ to $0.35$, or $\nu_1$ from $0.375$ to $0.30$, without changing the births destroys Gaussianity (fourth moments off by 77 and 165 standard errors). The hard label rule $\alpha=1$ keeps Gaussianity and moves the moments off the target by 39 to 49 standard errors, as predicted by the closed form. Kick rate $\propto1/h$ instead of $1/(e^h-1)$ destroys Gaussianity.
+\item \emph{Reduction.} Three facts were checked in floating point by Monte Carlo, with agreement to about $10^{-4}$: the Haar moment $\int\proj\lambda\bra\lambda M\ket\lambda d\varsigma=(M+\tr M\,\id)/12$, the nonnegativity and assemblage of \eqref{eq:lowmodel} at $\eta=-1/8,-0.05,1/4$, and the cell-average bound of Proposition~\ref{prop:general}, Step 3.
+\end{itemize}

@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Ruddiman
     given-names: Jacob
-date-released: 2026-12-07
-version: 1.0.0
+date-released: 2026-12-18
+version: 1.1.0
 license: CC-BY-4.0
 repository-code: "https://github.com/JacobRuddiman/qutrit-iso-steering"
 doi: 10.5281/zenodo.24931203
